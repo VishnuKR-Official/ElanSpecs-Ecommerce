@@ -1,0 +1,276 @@
+erDiagram
+    users {
+        ObjectId _id PK
+        string firstName
+        string lastName
+        string email UK
+        string phone UK
+        string password
+        string status
+        string patronTier
+        string referralCode UK
+        ObjectId referredBy
+        object_array addresses
+        object_array prescriptions
+        object otp
+        date createdAt
+        date updatedAt
+    }
+
+    categories {
+        ObjectId _id PK
+        string name
+        string slug UK
+        string description
+        number discountPercentage
+        boolean isListed
+        boolean isFeatured
+        number displayOrder
+        date createdAt
+        date updatedAt
+    }
+
+    products {
+        ObjectId _id PK
+        ObjectId categoryId FK
+        string name
+        string slug UK
+        string brand
+        string craftsmanshipStory
+        string material
+        string shape
+        string frameType
+        string gender
+        number basePrice
+        object_array variants
+        boolean isUnlisted
+        boolean isDeleted
+        date createdAt
+        date updatedAt
+    }
+
+    product_variants {
+        string sku UK
+        string colorName
+        string hexCode
+        string frameSize
+        number lensWidthMm
+        number bridgeWidthMm
+        number templeLengthMm
+        number weightGrams
+        number price
+        number stockQuantity
+        object_array images
+        boolean isActive
+    }
+
+    user_addresses {
+        ObjectId _id PK
+        string fullName
+        string phone
+        string addressLine1
+        string addressLine2
+        string landmark
+        string city
+        string state
+        string postalCode
+        string country
+        string addressType
+        boolean isDefault
+    }
+
+    user_prescriptions {
+        ObjectId _id PK
+        string prescriptionName
+        number odSphere
+        number odCylinder
+        number odAxis
+        number odAdd
+        number osSphere
+        number osCylinder
+        number osAxis
+        number osAdd
+        number pdSingle
+        number pdRight
+        number pdLeft
+        string doctorNotes
+        string fileUrl
+        date createdAt
+    }
+
+    wishlists {
+        ObjectId _id PK
+        ObjectId userId FK
+        object_array items
+        date updatedAt
+    }
+
+    carts {
+        ObjectId _id PK
+        ObjectId userId FK
+        object_array items
+        date updatedAt
+    }
+
+    cart_items {
+        ObjectId productId FK
+        string variantSku
+        string lensType
+        ObjectId prescriptionId FK
+        number quantity
+        date addedAt
+    }
+
+    orders {
+        ObjectId _id PK
+        string orderNumber UK
+        ObjectId userId FK
+        object shippingAddress
+        object_array items
+        object pricing
+        string status
+        string cancellationReason
+        object payment
+        date estimatedDeliveryDate
+        date deliveredAt
+        date createdAt
+        date updatedAt
+    }
+
+    order_items {
+        ObjectId productId FK
+        string productName
+        string variantSku
+        string colorName
+        string frameSize
+        number lensWidthMm
+        number bridgeWidthMm
+        number templeLengthMm
+        string lensType
+        number unitPrice
+        number quantity
+        number totalPrice
+    }
+
+    wallets {
+        ObjectId _id PK
+        ObjectId userId FK
+        number currentBalance
+        object_array ledger
+        date updatedAt
+    }
+
+    wallet_ledger_entries {
+        ObjectId _id PK
+        number amount
+        string transactionType
+        ObjectId referenceId
+        number closingBalance
+        string description
+        date createdAt
+    }
+
+    coupons {
+        ObjectId _id PK
+        string code UK
+        string description
+        string discountType
+        number discountValue
+        number minOrderValue
+        number maxDiscountAmount
+        number usageLimitPerUser
+        number totalUsageLimit
+        number currentUsedCount
+        object_array usedBy
+        date startsAt
+        date expiresAt
+        boolean isActive
+        date createdAt
+    }
+
+    offers {
+        ObjectId _id PK
+        string offerName
+        string targetType
+        ObjectId targetCategory FK
+        ObjectId targetProduct FK
+        string discountType
+        number discountValue
+        date startsAt
+        date expiresAt
+        boolean isActive
+        date createdAt
+    }
+
+    returns {
+        ObjectId _id PK
+        ObjectId orderId FK
+        ObjectId userId FK
+        string returnCode UK
+        string status
+        string reason
+        string detailedNotes
+        string returnTrackingNumber
+        number refundAmount
+        date createdAt
+        date updatedAt
+    }
+
+    reviews {
+        ObjectId _id PK
+        ObjectId productId FK
+        ObjectId userId FK
+        ObjectId orderId FK
+        number rating
+        string headline
+        string reviewText
+        boolean isVerifiedBuyer
+        date createdAt
+    }
+
+    inbox_threads {
+        ObjectId _id PK
+        ObjectId userId FK
+        ObjectId orderId FK
+        string subject
+        boolean isResolved
+        object_array messages
+        date updatedAt
+        date createdAt
+    }
+
+    admin_staff {
+        ObjectId _id PK
+        string firstName
+        string lastName
+        string email UK
+        string phone
+        string password
+        string role
+        boolean isActive
+        date createdAt
+        date updatedAt
+    }
+
+    users ||--o{ user_addresses : "embeds"
+    users ||--o{ user_prescriptions : "embeds"
+    users ||--|| wallets : "references"
+    users ||--|| carts : "references"
+    users ||--|| wishlists : "references"
+    users ||--o{ orders : "places"
+    users ||--o{ reviews : "writes"
+    users ||--o{ inbox_threads : "opens"
+    users ||--o{ users : "refers"
+
+    products ||--|{ product_variants : "embeds"
+    categories ||--o{ products : "contains"
+    categories ||--o{ offers : "targets"
+    products ||--o{ offers : "targets"
+    products ||--o{ reviews : "receives"
+
+    carts ||--|{ cart_items : "embeds"
+    orders ||--|{ order_items : "embeds"
+    orders ||--o{ returns : "tracks"
+
+    wallets ||--|{ wallet_ledger_entries : "embeds"
+    admin_staff ||--o{ inbox_threads : "answers"
