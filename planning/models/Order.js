@@ -1,27 +1,70 @@
 const mongoose = require('mongoose');
 
 const orderItemSnapshotSchema = new mongoose.Schema({
-  productId: { type: mongoose.Schema.Types.ObjectId, ref: 'Product' },
-  productName: { type: String, required: true },
-  variantSku: { type: String, required: true },
-  colorName: { type: String, required: true },
-  frameSize: { type: String, required: true },
+  productId: { 
+    type: mongoose.Schema.Types.ObjectId, 
+    ref: 'Product' 
+  },
+  variantId: { 
+    type: mongoose.Schema.Types.ObjectId, 
+    ref: 'ProductVariant' 
+  },
+  productName: { 
+    type: String, 
+    required: true 
+  },
+  variantSku: { 
+    type: String, 
+    required: true 
+  },
+  colorName: { 
+    type: String, 
+    required: true 
+  },
+  frameSize: { 
+    type: String, 
+    required: true 
+  },
   lensWidthMm: Number,
   bridgeWidthMm: Number,
   templeLengthMm: Number,
-  unitPrice: { type: Number, required: true },
-  quantity: { type: Number, required: true, min: 1 },
-  totalPrice: { type: Number, required: true }
+  unitPrice: { 
+    type: Number, 
+    required: true 
+  },
+  quantity: { 
+    type: Number, 
+    required: true, 
+    min: 1 
+  },
+  totalPrice: { 
+    type: Number, 
+    required: true 
+  }
 });
 
 const orderSchema = new mongoose.Schema({
-  orderNumber: { type: String, unique: true, required: true },
-  userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+  orderNumber: { 
+    type: String, 
+    unique: true, 
+    required: true 
+  }, // e.g. 'ELN-2026-10459'
+  userId: { 
+    type: mongoose.Schema.Types.ObjectId, 
+    ref: 'User', 
+    required: true 
+  },
+  appliedCouponId: { 
+    type: mongoose.Schema.Types.ObjectId, 
+    ref: 'Coupon', 
+    default: null 
+  },
   shippingAddress: {
     fullName: String,
     phone: String,
     addressLine1: String,
     addressLine2: String,
+    landmark: String,
     city: String,
     state: String,
     postalCode: String,
@@ -55,6 +98,5 @@ const orderSchema = new mongoose.Schema({
 
 orderSchema.index({ userId: 1, createdAt: -1 });
 orderSchema.index({ status: 1, createdAt: -1 });
-orderSchema.index({ orderNumber: 1 });
 
 module.exports = mongoose.model('Order', orderSchema);

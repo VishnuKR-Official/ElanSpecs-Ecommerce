@@ -5,14 +5,43 @@ erDiagram
         string lastName
         string email UK
         string phone UK
-        string password
+        string passwordHash
+        string profileImage
+        string googleId UK
         string status
         string patronTier
         string referralCode UK
-        ObjectId referredBy
+        ObjectId referredBy FK
         object_array addresses
-        object_array prescriptions
         object otp
+        date createdAt
+        date updatedAt
+    }
+
+    user_addresses {
+        ObjectId _id PK
+        string fullName
+        string phone
+        string addressLine1
+        string addressLine2
+        string landmark
+        string city
+        string state
+        string postalCode
+        string country
+        string addressType
+        boolean isDefault
+    }
+
+    admins {
+        ObjectId _id PK
+        string fullName
+        string email UK
+        string phone
+        string passwordHash
+        string atelierTitle
+        string role
+        object securitySettings
         date createdAt
         date updatedAt
     }
@@ -42,7 +71,6 @@ erDiagram
         string frameType
         string gender
         number basePrice
-        object_array variants
         boolean isUnlisted
         boolean isDeleted
         date createdAt
@@ -50,6 +78,8 @@ erDiagram
     }
 
     product_variants {
+        ObjectId _id PK
+        ObjectId productId FK
         string sku UK
         string colorName
         string hexCode
@@ -62,61 +92,38 @@ erDiagram
         number stockQuantity
         object_array images
         boolean isActive
-    }
-
-    user_addresses {
-        ObjectId _id PK
-        string fullName
-        string phone
-        string addressLine1
-        string addressLine2
-        string landmark
-        string city
-        string state
-        string postalCode
-        string country
-        string addressType
-        boolean isDefault
-    }
-
-    user_prescriptions {
-        ObjectId _id PK
-        string prescriptionName
-        number odSphere
-        number odCylinder
-        number odAxis
-        number odAdd
-        number osSphere
-        number osCylinder
-        number osAxis
-        number osAdd
-        number pdSingle
-        number pdRight
-        number pdLeft
-        string doctorNotes
-        string fileUrl
         date createdAt
+        date updatedAt
     }
 
     wishlists {
         ObjectId _id PK
         ObjectId userId FK
         object_array items
+        date createdAt
         date updatedAt
+    }
+
+    wishlist_items {
+        ObjectId productId FK
+        ObjectId variantId FK
+        string variantSku
+        date addedAt
     }
 
     carts {
         ObjectId _id PK
         ObjectId userId FK
+        ObjectId appliedCouponId FK
         object_array items
+        date createdAt
         date updatedAt
     }
 
     cart_items {
         ObjectId productId FK
+        ObjectId variantId FK
         string variantSku
-        string lensType
-        ObjectId prescriptionId FK
         number quantity
         date addedAt
     }
@@ -125,6 +132,7 @@ erDiagram
         ObjectId _id PK
         string orderNumber UK
         ObjectId userId FK
+        ObjectId appliedCouponId FK
         object shippingAddress
         object_array items
         object pricing
@@ -139,6 +147,7 @@ erDiagram
 
     order_items {
         ObjectId productId FK
+        ObjectId variantId FK
         string productName
         string variantSku
         string colorName
@@ -146,7 +155,6 @@ erDiagram
         number lensWidthMm
         number bridgeWidthMm
         number templeLengthMm
-        string lensType
         number unitPrice
         number quantity
         number totalPrice
@@ -157,6 +165,7 @@ erDiagram
         ObjectId userId FK
         number currentBalance
         object_array ledger
+        date createdAt
         date updatedAt
     }
 
@@ -186,6 +195,13 @@ erDiagram
         date expiresAt
         boolean isActive
         date createdAt
+        date updatedAt
+    }
+
+    coupon_redemptions {
+        ObjectId userId FK
+        ObjectId orderId FK
+        date usedAt
     }
 
     offers {
@@ -200,12 +216,14 @@ erDiagram
         date expiresAt
         boolean isActive
         date createdAt
+        date updatedAt
     }
 
     returns {
         ObjectId _id PK
         ObjectId orderId FK
         ObjectId userId FK
+        ObjectId reviewedByAdminId FK
         string returnCode UK
         string status
         string reason
@@ -226,34 +244,27 @@ erDiagram
         string reviewText
         boolean isVerifiedBuyer
         date createdAt
+        date updatedAt
     }
 
     inbox_threads {
         ObjectId _id PK
         ObjectId userId FK
         ObjectId orderId FK
+        ObjectId assignedAdminId FK
+        string orderNumber
+        string reason
+        string priority
+        string status
         string subject
         boolean isResolved
+        object contactDetails
         object_array messages
-        date updatedAt
-        date createdAt
-    }
-
-    admin_staff {
-        ObjectId _id PK
-        string firstName
-        string lastName
-        string email UK
-        string phone
-        string password
-        string role
-        boolean isActive
         date createdAt
         date updatedAt
     }
 
     users ||--o{ user_addresses : "embeds"
-    users ||--o{ user_prescriptions : "embeds"
     users ||--|| wallets : "references"
     users ||--|| carts : "references"
     users ||--|| wishlists : "references"
@@ -262,15 +273,29 @@ erDiagram
     users ||--o{ inbox_threads : "opens"
     users ||--o{ users : "refers"
 
-    products ||--|{ product_variants : "embeds"
     categories ||--o{ products : "contains"
+    products ||--|{ product_variants : "has variants (1:N)"
+
     categories ||--o{ offers : "targets"
     products ||--o{ offers : "targets"
     products ||--o{ reviews : "receives"
 
+    coupons ||--o{ coupon_redemptions : "tracks usage"
+    coupons ||--o{ carts : "applied to"
+    coupons ||--o{ orders : "applied to"
+    coupon_redemptions ||--o{ orders : "redeemed on"
+
+    wishlists ||--|{ wishlist_items : "embeds"
+    product_variants ||--o{ wishlist_items : "added as"
+
     carts ||--|{ cart_items : "embeds"
+    product_variants ||--o{ cart_items : "selected as"
+
     orders ||--|{ order_items : "embeds"
+    product_variants ||--o{ order_items : "purchased as"
     orders ||--o{ returns : "tracks"
 
     wallets ||--|{ wallet_ledger_entries : "embeds"
-    admin_staff ||--o{ inbox_threads : "answers"
+
+    admins ||--o{ inbox_threads : "manages & answers"
+    admins ||--o{ returns : "reviews & approves"

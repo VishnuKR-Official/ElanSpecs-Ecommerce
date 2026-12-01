@@ -1,11 +1,9 @@
-// ==============================================================================
-// ÉLAN LUXURY EYEWEAR - ERASOR.IO (STRICT HORIZONTAL / LEFT-TO-RIGHT)
-// ==============================================================================
+title Eyewear e-commerce data model
 
 direction right
 
 // ------------------------------------------------------------------------------
-// 1. IDENTITY & PROFILES (Left-most column)
+// 1. IDENTITY & PROFILES (Blue)
 // ------------------------------------------------------------------------------
 users [icon: user, color: blue] {
   _id ObjectId pk
@@ -13,13 +11,14 @@ users [icon: user, color: blue] {
   lastName string
   email string unique
   phone string unique
-  password string
+  passwordHash string
+  profileImage string
+  googleId string unique
   status string
   patronTier string
   referralCode string unique
-  referredBy ObjectId
-  addresses array
-  prescriptions array
+  referredBy ObjectId fk
+  addresses "object_array"
   otp object
   createdAt date
   updatedAt date
@@ -30,6 +29,8 @@ user_addresses [icon: map-pin, color: blue] {
   fullName string
   phone string
   addressLine1 string
+  addressLine2 string
+  landmark string
   city string
   state string
   postalCode string
@@ -38,37 +39,23 @@ user_addresses [icon: map-pin, color: blue] {
   isDefault boolean
 }
 
-user_prescriptions [icon: eye, color: blue] {
+admins [icon: shield, color: blue] {
   _id ObjectId pk
-  prescriptionName string
-  odSphere number
-  odCylinder number
-  odAxis number
-  osSphere number
-  osCylinder number
-  osAxis number
-  pdSingle number
-  doctorNotes string
-  fileUrl string
-  createdAt date
-}
-
-admin_staff [icon: shield, color: slate] {
-  _id ObjectId pk
-  firstName string
-  lastName string
+  fullName string
   email string unique
   phone string
-  password string
+  passwordHash string
+  atelierTitle string
   role string
-  isActive boolean
+  securitySettings object
   createdAt date
+  updatedAt date
 }
 
 // ------------------------------------------------------------------------------
-// 2. ATELIER CATALOG & MARKETING
+// 2. ATELIER CATALOG & INVENTORY (Green)
 // ------------------------------------------------------------------------------
-categories [icon: grid, color: purple] {
+categories [icon: grid, color: green] {
   _id ObjectId pk
   name string
   slug string unique
@@ -78,9 +65,10 @@ categories [icon: grid, color: purple] {
   isFeatured boolean
   displayOrder number
   createdAt date
+  updatedAt date
 }
 
-products [icon: package, color: purple] {
+products [icon: package, color: green] {
   _id ObjectId pk
   categoryId ObjectId fk
   name string
@@ -92,13 +80,15 @@ products [icon: package, color: purple] {
   frameType string
   gender string
   basePrice number
-  variants array
   isUnlisted boolean
   isDeleted boolean
   createdAt date
+  updatedAt date
 }
 
-product_variants [icon: tag, color: purple] {
+product_variants [icon: layers, color: green] {
+  _id ObjectId pk
+  productId ObjectId fk
   sku string unique
   colorName string
   hexCode string
@@ -109,11 +99,13 @@ product_variants [icon: tag, color: purple] {
   weightGrams number
   price number
   stockQuantity number
-  images array
+  images "object_array"
   isActive boolean
+  createdAt date
+  updatedAt date
 }
 
-offers [icon: gift, color: yellow] {
+offers [icon: percent, color: green] {
   _id ObjectId pk
   offerName string
   targetType string
@@ -124,123 +116,11 @@ offers [icon: gift, color: yellow] {
   startsAt date
   expiresAt date
   isActive boolean
-}
-
-coupons [icon: percent, color: yellow] {
-  _id ObjectId pk
-  code string unique
-  description string
-  discountType string
-  discountValue number
-  minOrderValue number
-  maxDiscountAmount number
-  usageLimitPerUser number
-  totalUsageLimit number
-  usedBy array
-  startsAt date
-  expiresAt date
-  isActive boolean
-}
-
-coupon_redemptions [icon: check, color: yellow] {
-  userId ObjectId fk
-  orderId ObjectId fk
-  discountApplied number
-  redeemedAt date
-}
-
-// ------------------------------------------------------------------------------
-// 3. COMMERCE: CARTS, WISHLISTS & WALLETS
-// ------------------------------------------------------------------------------
-wishlists [icon: heart, color: red] {
-  _id ObjectId pk
-  userId ObjectId fk
-  items array
+  createdAt date
   updatedAt date
 }
 
-carts [icon: shopping-cart, color: green] {
-  _id ObjectId pk
-  userId ObjectId fk
-  items array
-  appliedCouponId ObjectId fk
-  updatedAt date
-}
-
-cart_items [icon: list, color: green] {
-  productId ObjectId fk
-  variantSku string
-  lensType string
-  prescriptionId ObjectId fk
-  quantity number
-  addedAt date
-}
-
-wallets [icon: credit-card, color: emerald] {
-  _id ObjectId pk
-  userId ObjectId fk
-  currentBalance number
-  ledger array
-  updatedAt date
-}
-
-wallet_ledger_entries [icon: dollar-sign, color: emerald] {
-  _id ObjectId pk
-  amount number
-  transactionType string
-  referenceId ObjectId
-  closingBalance number
-  description string
-  createdAt date
-}
-
-// ------------------------------------------------------------------------------
-// 4. ORDERS & POST-SALES SUPPORT (Right-most column)
-// ------------------------------------------------------------------------------
-orders [icon: shopping-bag, color: orange] {
-  _id ObjectId pk
-  orderNumber string unique
-  userId ObjectId fk
-  appliedCouponId ObjectId fk
-  shippingAddress object
-  items array
-  pricing object
-  status string
-  cancellationReason string
-  payment object
-  estimatedDeliveryDate date
-  deliveredAt date
-  createdAt date
-}
-
-order_items [icon: check-square, color: orange] {
-  productId ObjectId fk
-  productName string
-  variantSku string
-  colorName string
-  frameSize string
-  lensWidthMm number
-  bridgeWidthMm number
-  templeLengthMm number
-  lensType string
-  unitPrice number
-  quantity number
-  totalPrice number
-}
-
-returns [icon: rotate-ccw, color: red] {
-  _id ObjectId pk
-  orderId ObjectId fk
-  userId ObjectId fk
-  returnCode string unique
-  status string
-  reason string
-  returnTrackingNumber string
-  refundAmount number
-  createdAt date
-}
-
-reviews [icon: star, color: amber] {
+reviews [icon: star, color: green] {
   _id ObjectId pk
   productId ObjectId fk
   userId ObjectId fk
@@ -250,56 +130,190 @@ reviews [icon: star, color: amber] {
   reviewText string
   isVerifiedBuyer boolean
   createdAt date
-}
-
-inbox_threads [icon: message-square, color: slate] {
-  _id ObjectId pk
-  userId ObjectId fk
-  orderId ObjectId fk
-  subject string
-  isResolved boolean
-  messages array
   updatedAt date
 }
 
 // ------------------------------------------------------------------------------
-// RELATIONSHIPS (All flowing Left to Right: A > B)
+// 3. COMMERCE PIPELINE & BAG (Orange)
 // ------------------------------------------------------------------------------
+wishlists [icon: heart, color: orange] {
+  _id ObjectId pk
+  userId ObjectId fk
+  items "object_array"
+  createdAt date
+  updatedAt date
+}
 
-// Column 1 -> Subdocuments
-users.addresses > user_addresses._id
-users.prescriptions > user_prescriptions._id
-users._id > users.referredBy
+wishlist_items [icon: heart, color: orange] {
+  productId ObjectId fk
+  variantId ObjectId fk
+  variantSku string
+  addedAt date
+}
 
-// Column 1 -> Column 3
-users._id > wishlists.userId
-users._id > carts.userId
-users._id > wallets.userId
-wallets.ledger > wallet_ledger_entries._id
+carts [icon: shopping-cart, color: orange] {
+  _id ObjectId pk
+  userId ObjectId fk
+  appliedCouponId ObjectId fk
+  items "object_array"
+  createdAt date
+  updatedAt date
+}
 
-// Column 2 -> Subdocuments & Promotions
-categories._id > products.categoryId
-products.variants > product_variants.sku
-categories._id > offers.targetCategory
-products._id > offers.targetProduct
+cart_items [icon: shopping-bag, color: orange] {
+  productId ObjectId fk
+  variantId ObjectId fk
+  variantSku string
+  quantity number
+  addedAt date
+}
 
-// Coupons connections: to Redemptions, Cart, and Orders
-coupons.usedBy > coupon_redemptions.userId
-coupons._id > carts.appliedCouponId
-coupons._id > orders.appliedCouponId
+// ------------------------------------------------------------------------------
+// 4. TRANSACTIONS & FULFILLMENT (Purple)
+// ------------------------------------------------------------------------------
+orders [icon: file-text, color: purple] {
+  _id ObjectId pk
+  orderNumber string unique
+  userId ObjectId fk
+  appliedCouponId ObjectId fk
+  shippingAddress object
+  items "object_array"
+  pricing object
+  status string
+  cancellationReason string
+  payment object
+  estimatedDeliveryDate date
+  deliveredAt date
+  createdAt date
+  updatedAt date
+}
+
+order_items [icon: list, color: purple] {
+  productId ObjectId fk
+  variantId ObjectId fk
+  productName string
+  variantSku string
+  colorName string
+  frameSize string
+  lensWidthMm number
+  bridgeWidthMm number
+  templeLengthMm number
+  unitPrice number
+  quantity number
+  totalPrice number
+}
+
+returns [icon: rotate-ccw, color: purple] {
+  _id ObjectId pk
+  orderId ObjectId fk
+  userId ObjectId fk
+  reviewedByAdminId ObjectId fk
+  returnCode string unique
+  status string
+  reason string
+  detailedNotes string
+  returnTrackingNumber string
+  refundAmount number
+  createdAt date
+  updatedAt date
+}
+
+wallets [icon: credit-card, color: purple] {
+  _id ObjectId pk
+  userId ObjectId fk
+  currentBalance number
+  ledger "object_array"
+  createdAt date
+  updatedAt date
+}
+
+wallet_ledger_entries [icon: dollar-sign, color: purple] {
+  _id ObjectId pk
+  amount number
+  transactionType string
+  referenceId ObjectId
+  closingBalance number
+  description string
+  createdAt date
+}
+
+coupons [icon: tag, color: purple] {
+  _id ObjectId pk
+  code string unique
+  description string
+  discountType string
+  discountValue number
+  minOrderValue number
+  maxDiscountAmount number
+  usageLimitPerUser number
+  totalUsageLimit number
+  currentUsedCount number
+  usedBy "object_array"
+  startsAt date
+  expiresAt date
+  isActive boolean
+  createdAt date
+  updatedAt date
+}
+
+coupon_redemptions [icon: gift, color: purple] {
+  userId ObjectId fk
+  orderId ObjectId fk
+  usedAt date
+}
+
+// ------------------------------------------------------------------------------
+// 5. VIP SUPPORT & INQUIRIES (Red)
+// ------------------------------------------------------------------------------
+inbox_threads [icon: message-square, color: red] {
+  _id ObjectId pk
+  userId ObjectId fk
+  orderId ObjectId fk
+  assignedAdminId ObjectId fk
+  orderNumber string
+  reason string
+  priority string
+  status string
+  subject string
+  isResolved boolean
+  contactDetails object
+  messages "object_array"
+  createdAt date
+  updatedAt date
+}
+
+// ------------------------------------------------------------------------------
+// RELATIONSHIPS & CONNECTIVITY
+// ------------------------------------------------------------------------------
+users.referredBy > users._id
+user_addresses._id > users.addresses
+wallets.userId - users._id
+carts.userId - users._id
+wishlists.userId - users._id
+orders.userId > users._id
+reviews.userId > users._id
+inbox_threads.userId > users._id
+
+products.categoryId > categories._id
+product_variants.productId > products._id
+offers.targetCategory > categories._id
+offers.targetProduct > products._id
+reviews.productId > products._id
+
+carts.appliedCouponId > coupons._id
+orders.appliedCouponId > coupons._id
 coupon_redemptions.orderId > orders._id
+coupons.usedBy > coupon_redemptions.userId
 
-// Column 2 & 3 -> Cart Items
-products._id > cart_items.productId
-carts.items > cart_items.productId
+wishlist_items.variantId > product_variants._id
+cart_items.variantId > product_variants._id
+order_items.variantId > product_variants._id
 
-// Column 3 -> Column 4
-users._id > orders.userId
-orders.items > order_items.productId
-orders._id > returns.orderId
+returns.orderId > orders._id
+wallet_ledger_entries.referenceId > orders._id
+inbox_threads.orderId > orders._id
+reviews.orderId > orders._id
 
-// Column 2 & 4 -> Reviews & Support
-products._id > reviews.productId
-users._id > reviews.userId
-users._id > inbox_threads.userId
-admin_staff._id > inbox_threads.userId
+// Single Master Admin Connections
+inbox_threads.assignedAdminId > admins._id
+returns.reviewedByAdminId > admins._id

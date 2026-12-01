@@ -1,5 +1,23 @@
 const mongoose = require('mongoose');
 
+// Dedicated sub-schema for coupon redemption audit trail
+const couponRedemptionSchema = new mongoose.Schema({
+  userId: { 
+    type: mongoose.Schema.Types.ObjectId, 
+    ref: 'User', 
+    required: true 
+  },
+  orderId: { 
+    type: mongoose.Schema.Types.ObjectId, 
+    ref: 'Order', 
+    required: true 
+  },
+  usedAt: { 
+    type: Date, 
+    default: Date.now 
+  }
+}, { _id: false });
+
 const couponSchema = new mongoose.Schema({
   code: { type: String, uppercase: true, unique: true, required: true, trim: true },
   description: String,
@@ -10,11 +28,7 @@ const couponSchema = new mongoose.Schema({
   usageLimitPerUser: { type: Number, default: 1 },
   totalUsageLimit: Number,
   currentUsedCount: { type: Number, default: 0 },
-  usedBy: [{
-    userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
-    orderId: { type: mongoose.Schema.Types.ObjectId, ref: 'Order' },
-    usedAt: { type: Date, default: Date.now }
-  }],
+  usedBy: [couponRedemptionSchema],
   startsAt: { type: Date, required: true },
   expiresAt: { type: Date, required: true },
   isActive: { type: Boolean, default: true }
