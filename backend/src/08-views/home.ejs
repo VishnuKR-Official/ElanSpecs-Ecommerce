@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elan</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="stylesheet" href="/css/shared/test.css">
+</head>
+<body>
+    <%- include("partials/customer/header") %>
+    
+    <% products.forEach((product)=>{ %>
+
+        <div class="product">
+<%= product.name %>
+price :₹ <%= product.price %> 
+
+<% if(product.instock){%>
+    <p>  in stock </p>
+<%}else{%>
+    <p> out of stock</p>
+<%}%>
+        </div>
+
+        <%})%>
+
+
+    
+    <script src="/js/shared/test.js"></script>
+    <%- include("partials/customer/footer") %>
+</body>
+</html>
