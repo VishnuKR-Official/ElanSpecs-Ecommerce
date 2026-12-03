@@ -1,0 +1,28 @@
+{
+  "name": "elan-specs_first-project",
+  "version": "1.0.0",
+  "description": "A full-stack e-commerce web application built with EJS, CSS, and Vanilla JavaScript for dynamic server-side rendering and client-side interactivity, powered by a Node.js, Express, and MongoDB backend structured using the MVCS (Model-View-Controller-Service) architectural pattern and secured with JWT (JSON Web Token) authentication.",
+  "main": "backend/src/server.js",
+  "scripts": {
+    "start":"node backend/src/server.js",
+     "dev" : "node --watch backend/src/server.js",
+    "test": "echo \"Tests not configured yet\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VishnuKR-Official/ElanSpecs_FirstProject.git"
+  },
+  "keywords": [],
+  "author": "Vishnu K R",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/VishnuKR-Official/ElanSpecs_FirstProject/issues"
+  },
+  "homepage": "https://github.com/VishnuKR-Official/ElanSpecs_FirstProject#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0"
+  }
+}

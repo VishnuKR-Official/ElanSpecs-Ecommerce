@@ -21,7 +21,7 @@ const productSchema = new mongoose.Schema({
   },
   brand: { 
     type: String, 
-    default: 'ÉLAN Atelier' 
+    default: 'ELAN Atelier' 
   },
   craftsmanshipStory: { 
     type: String 

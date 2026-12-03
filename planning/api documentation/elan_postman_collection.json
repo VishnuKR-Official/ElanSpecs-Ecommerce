@@ -1,8 +1,8 @@
 {
   "info": {
     "_postman_id": "elan-luxury-specs-api-v3-modular",
-    "name": "\u00c9LAN Specs E-Commerce API (Updated: Separate Variants, No Prescription)",
-    "description": "Production REST API Collection for \u00c9LAN Luxury Eyewear Atelier (Node.js, Express, EJS, MongoDB). Mapped 1:1 to all User Storefront and Central Ops Console Admin pages, with ProductVariant as an independent collection and all prescription features removed.",
+    "name": "ELAN Specs E-Commerce API (Updated: Separate Variants, No Prescription)",
+    "description": "Production REST API Collection for ELAN Luxury Eyewear Atelier (Node.js, Express, EJS, MongoDB). Mapped 1:1 to all User Storefront and Central Ops Console Admin pages, with ProductVariant as an independent collection and all prescription features removed.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -6344,7 +6344,7 @@
             "description": "Creates base frame model. Screen: add product [261:805]",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"categoryId\": \"65f4b0e12345678901234567\",\n  \"name\": \"The Versailles Acetate & Titanium Specs\",\n  \"slug\": \"the-versailles-acetate-specs\",\n  \"brand\": \"\\u00c9LAN Atelier\",\n  \"craftsmanshipStory\": \"Japanese Beta-Titanium Hand-finished in Sabae\",\n  \"material\": \"Beta-Titanium\",\n  \"shape\": \"ROUND\",\n  \"frameType\": \"FULL_RIM\",\n  \"gender\": \"UNISEX\",\n  \"basePrice\": 47999.0\n}"
+              "raw": "{\n  \"categoryId\": \"65f4b0e12345678901234567\",\n  \"name\": \"The Versailles Acetate & Titanium Specs\",\n  \"slug\": \"the-versailles-acetate-specs\",\n  \"brand\": \"ELAN Atelier\",\n  \"craftsmanshipStory\": \"Japanese Beta-Titanium Hand-finished in Sabae\",\n  \"material\": \"Beta-Titanium\",\n  \"shape\": \"ROUND\",\n  \"frameType\": \"FULL_RIM\",\n  \"gender\": \"UNISEX\",\n  \"basePrice\": 47999.0\n}"
             }
           },
           "response": [
@@ -6375,7 +6375,7 @@
                 "description": "Creates base frame model. Screen: add product [261:805]",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"categoryId\": \"65f4b0e12345678901234567\",\n  \"name\": \"The Versailles Acetate & Titanium Specs\",\n  \"slug\": \"the-versailles-acetate-specs\",\n  \"brand\": \"\\u00c9LAN Atelier\",\n  \"craftsmanshipStory\": \"Japanese Beta-Titanium Hand-finished in Sabae\",\n  \"material\": \"Beta-Titanium\",\n  \"shape\": \"ROUND\",\n  \"frameType\": \"FULL_RIM\",\n  \"gender\": \"UNISEX\",\n  \"basePrice\": 47999.0\n}"
+                  "raw": "{\n  \"categoryId\": \"65f4b0e12345678901234567\",\n  \"name\": \"The Versailles Acetate & Titanium Specs\",\n  \"slug\": \"the-versailles-acetate-specs\",\n  \"brand\": \"ELAN Atelier\",\n  \"craftsmanshipStory\": \"Japanese Beta-Titanium Hand-finished in Sabae\",\n  \"material\": \"Beta-Titanium\",\n  \"shape\": \"ROUND\",\n  \"frameType\": \"FULL_RIM\",\n  \"gender\": \"UNISEX\",\n  \"basePrice\": 47999.0\n}"
                 }
               },
               "status": "Created",
@@ -6417,7 +6417,7 @@
                 "description": "Creates base frame model. Screen: add product [261:805]",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"categoryId\": \"65f4b0e12345678901234567\",\n  \"name\": \"The Versailles Acetate & Titanium Specs\",\n  \"slug\": \"the-versailles-acetate-specs\",\n  \"brand\": \"\\u00c9LAN Atelier\",\n  \"craftsmanshipStory\": \"Japanese Beta-Titanium Hand-finished in Sabae\",\n  \"material\": \"Beta-Titanium\",\n  \"shape\": \"ROUND\",\n  \"frameType\": \"FULL_RIM\",\n  \"gender\": \"UNISEX\",\n  \"basePrice\": 47999.0\n}"
+                  "raw": "{\n  \"categoryId\": \"65f4b0e12345678901234567\",\n  \"name\": \"The Versailles Acetate & Titanium Specs\",\n  \"slug\": \"the-versailles-acetate-specs\",\n  \"brand\": \"ELAN Atelier\",\n  \"craftsmanshipStory\": \"Japanese Beta-Titanium Hand-finished in Sabae\",\n  \"material\": \"Beta-Titanium\",\n  \"shape\": \"ROUND\",\n  \"frameType\": \"FULL_RIM\",\n  \"gender\": \"UNISEX\",\n  \"basePrice\": 47999.0\n}"
                 }
               },
               "status": "Bad Request",
@@ -6459,7 +6459,7 @@
                 "description": "Creates base frame model. Screen: add product [261:805]",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"categoryId\": \"65f4b0e12345678901234567\",\n  \"name\": \"The Versailles Acetate & Titanium Specs\",\n  \"slug\": \"the-versailles-acetate-specs\",\n  \"brand\": \"\\u00c9LAN Atelier\",\n  \"craftsmanshipStory\": \"Japanese Beta-Titanium Hand-finished in Sabae\",\n  \"material\": \"Beta-Titanium\",\n  \"shape\": \"ROUND\",\n  \"frameType\": \"FULL_RIM\",\n  \"gender\": \"UNISEX\",\n  \"basePrice\": 47999.0\n}"
+                  "raw": "{\n  \"categoryId\": \"65f4b0e12345678901234567\",\n  \"name\": \"The Versailles Acetate & Titanium Specs\",\n  \"slug\": \"the-versailles-acetate-specs\",\n  \"brand\": \"ELAN Atelier\",\n  \"craftsmanshipStory\": \"Japanese Beta-Titanium Hand-finished in Sabae\",\n  \"material\": \"Beta-Titanium\",\n  \"shape\": \"ROUND\",\n  \"frameType\": \"FULL_RIM\",\n  \"gender\": \"UNISEX\",\n  \"basePrice\": 47999.0\n}"
                 }
               },
               "status": "Unauthorized",
