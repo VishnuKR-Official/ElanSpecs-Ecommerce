@@ -1,8 +1,52 @@
-<header>
-    <h1>Elan eyewear</h1>
-    <nav>
-        <a href="/">Home</a>
-        <a href="/products">Products</a>
-        <a href="/cart">Cart</a>
+
+<header class="site-header">
+
+    <!-- Main Header -->
+    <div class="header-main">
+
+        <a href="/" class="brand-logo">
+            <img src="/assets/elan-customer-logo.svg" alt="ELAN Eyewear">
+        </a>
+
+        <form class="search-form" action="/search" method="GET">
+            <input
+                type="search"
+                name="q"
+                placeholder="Search..."
+                aria-label="Search products"
+            >
+            <button type="submit" aria-label="Search">⌕</button>
+        </form>
+
+        <div class="header-actions">
+
+           <a href="/profile" class="account-link">
+    <img src="/assets/account-icon.svg" alt="">
+    <span>My Account</span>
+</a>
+
+           <a href="/wishlist" class="wishlist-link" aria-label="Wishlist">
+    <img src="/assets/wishlist-icon.svg" alt="">
+</a>
+
+           <a href="/cart" class="cart-link" aria-label="Shopping bag">
+    <img src="/assets/cart-icon.svg" alt="">
+</a>
+
+        </div>
+
+    </div>
+
+    <!-- Navigation -->
+    <nav class="main-navigation" aria-label="Main navigation">
+
+        <a href="/products?category=frames">FRAMES</a>
+        <a href="/products?category=sunglasses">SUN SPECS</a>
+        <a href="/products?category=blue-light">BLUE LIGHT</a>
+        <a href="/optical-lab">OPTICAL LAB</a>
+        <a href="/collections">COLLECTIONS</a>
+        <a href="/about">ABOUT US</a>
+
     </nav>
+
 </header>
