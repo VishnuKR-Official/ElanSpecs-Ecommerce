@@ -15,30 +15,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 //home route
 app.get("/", (req, res) => {
-    const products = [
-        { 
-        name: "aviator",
-        price : 4677,
-        instock: true
-        },
-
-        {
-        name: "round specs",
-        price : 5677,
-        instock: true
-        },
-
-        {
-        name: "blue ray",
-        price : 3677,
-        instock: false
-        }
-       
-        ];
-
-  res.render("home", {
-    products: products
-  });
+    res.render("customer/home/index");
 });
 
 app.listen(PORT, () => {

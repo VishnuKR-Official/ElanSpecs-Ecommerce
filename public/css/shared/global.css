@@ -1,0 +1,33 @@
+
+@import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
+@import url("https://fonts.googleapis.com/css?family=Cormorant+Garamond:500,400,600,italic|Plus+Jakarta+Sans:300,500,400,600|Hanken+Grotesk:400");
+
+* {
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+button:focus-visible {
+  outline: 2px solid #4a90e2 !important;
+  outline: -webkit-focus-ring-color auto 5px !important;
+}
+
+a {
+  text-decoration: none;
+}
+
+@font-face {
+  font-family: "Liberation Sans-Regular";
+  src: local("Liberation Sans-Regular");
+}
+
+@font-face {
+  font-family: "Liberation Sans-Bold";
+  src: local("Liberation Sans-Bold");
+}
