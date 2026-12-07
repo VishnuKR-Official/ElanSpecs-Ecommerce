@@ -3,6 +3,7 @@ const express = require("express");
 const path = require("path");
 const  connectDB = require("./01-config/database");
 const authRoutes = require("./02-routes/customer/authRoutes");
+const notificationRoutes = require("./02-routes/customer/notificationRoutes");
 const app = express();
 //template engine setup
 app.set("view engine", "ejs");
@@ -16,6 +17,7 @@ app.use(express.static(path.join(__dirname,"../../public")));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/notifications", notificationRoutes);
 //home route
 app.get("/", (req, res) => {
     res.render("customer/home/index");
