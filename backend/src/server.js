@@ -1,7 +1,8 @@
 require("dotenv").config();
 const express = require("express");
 const path = require("path");
-const  connectDB = require("./01-config/database")
+const  connectDB = require("./01-config/database");
+const authRoutes = require("./02-routes/customer/authRoutes");
 const app = express();
 //template engine setup
 app.set("view engine", "ejs");
@@ -14,6 +15,7 @@ app.use(express.static(path.join(__dirname,"../../public")));
 //Request body parsing middlewares
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+app.use("/api/v1/auth", authRoutes);
 //home route
 app.get("/", (req, res) => {
     res.render("customer/home/index");
