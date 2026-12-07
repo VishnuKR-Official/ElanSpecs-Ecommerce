@@ -1,6 +1,7 @@
 require("dotenv").config();
 const express = require("express");
 const path = require("path");
+const  connectDB = require("./01-config/database")
 const app = express();
 //template engine setup
 app.set("view engine", "ejs");
@@ -18,6 +19,12 @@ app.get("/", (req, res) => {
     res.render("customer/home/index");
 });
 
+//start server after database connection
+const startServer = async()=>{
+  await connectDB();
+
 app.listen(PORT, () => {
   console.log(`Elan server started successfully...${PORT}`);
 });
+};
+startServer();
