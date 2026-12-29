@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ÉLAN SPECS | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="/css/admin/admin-dashboard.css">
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+
+            <div class="sidebar-brand">
+                <a href="/admin/dashboard">ÉLAN</a>
+                <span>S P E C S</span>
+                <small>CENTRAL · OPS · CONSOLE</small>
+            </div>
+
+            <nav class="sidebar-navigation">
+
+                <p class="nav-heading">MAIN MENU</p>
+
+                <a href="/admin/dashboard" class="nav-link active">
+                    <span>⌂</span> Dashboard
+                </a>
+
+                <a href="/admin/orders" class="nav-link">
+                    <span>♙</span> Order Management
+                </a>
+
+                <a href="/admin/customers" class="nav-link">
+                    <span>♧</span> Customers
+                </a>
+
+                <a href="/admin/coupons" class="nav-link">
+                    <span>♧</span> Coupons & Offers
+                </a>
+
+                <a href="/admin/categories" class="nav-link">
+                    <span>☷</span> Categories
+                </a>
+
+                <a href="/admin/sales" class="nav-link">
+                    <span>▥</span> Sales Report
+                </a>
+
+                <p class="nav-heading">PRODUCT</p>
+
+                <a href="/admin/products/new" class="nav-link">
+                    <span>⊕</span> Add Products
+                </a>
+
+                <a href="/admin/products" class="nav-link">
+                    <span>☰</span> Product List
+                </a>
+
+                <p class="nav-heading">ADMIN</p>
+
+                <a href="/admin/profile" class="nav-link">
+                    <span>⚝</span> Admin Profile
+                </a>
+
+                <a href="/admin/inbox" class="nav-link">
+                    <span>✉</span> Inbox
+                </a>
+
+                <form action="/admin/auth/logout" method="POST" class="sidebar-nav-logout-form">
+                    <button type="submit" class="nav-link sidebar-nav-logout">
+                        <span>↪</span> Sign Out
+                    </button>
+                </form>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                
+
+                <a href="/admin/profile" class="admin-identity">
+                    <div class="admin-avatar">
+                        <% if (admin.profileImage) { %>
+                            <img src="<%= admin.profileImage %>" alt="Admin profile">
+                            <% } else { %>
+                                <span>
+                                    <%= admin.name.charAt(0).toUpperCase() %>
+                                </span>
+                                <% } %>
+                    </div>
+
+                    <div class="admin-identity-details">
+                        <strong>
+                            <%= admin.name %>
+                        </strong>
+                        <small>
+                            <%= admin.role %>
+                        </small>
+                        <small>
+                            <%= admin.email %>
+                        </small>
+                    </div>
+                </a>
+
+                
+
+                <a href="/" class="boutique-link">
+                    Visit Online Boutique ↗
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN DASHBOARD -->
+        <main class="admin-main">
+
+            <!-- HEADER -->
+            <header class="dashboard-header">
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Sales report for this week & optical crafting throughput</p>
+                </div>
+
+                <div class="date-filter">
+                    <button type="button">This day</button>
+                    <button type="button" class="selected">This week</button>
+                    <button type="button">This month</button>
+                    <button type="button">Custom range</button>
+                </div>
+
+            </header>
+
+
+            <!-- SUMMARY CARDS -->
+            <section class="dashboard-overview">
+
+                <article class="overview-card">
+
+                    <div class="card-heading">
+                        <span>TOTAL SALES</span>
+                        <small>Last 7 days</small>
+                    </div>
+
+                    <div class="card-value">
+                        <h2>₹142,805</h2>
+                        <span class="positive-badge">Sales ↑ 12.4%</span>
+                    </div>
+
+                    <div class="card-footer">
+                        Previous 7 days <strong>₹126,224</strong>
+                    </div>
+
+                </article>
+
+
+                <article class="overview-card">
+
+                    <div class="card-heading">
+                        <span>TOTAL ORDERS</span>
+                        <small>Last 7 days</small>
+                    </div>
+
+                    <div class="card-value">
+                        <h2>2.4K</h2>
+                        <span class="positive-badge">Order ↑ 18.2%</span>
+                    </div>
+
+                    <div class="card-footer">
+                        Previous 7 days <strong>1.8K</strong>
+                    </div>
+
+                </article>
+
+
+                <article class="overview-card">
+
+                    <div class="card-heading">
+                        <span>PENDING & CANCELLED</span>
+                        <small>Last 7 days</small>
+                    </div>
+
+                    <div class="order-status">
+
+                        <div>
+                            <small>PENDING</small>
+                            <h2>142</h2>
+                        </div>
+
+                        <div>
+                            <small>CANCELLED</small>
+                            <h2 class="negative-value">32 <span>↓ 11.2%</span></h2>
+                        </div>
+
+                    </div>
+
+                    <div class="card-footer">
+                        Sabae Handcraft Lab <strong>98.4% Fulfillment</strong>
+                    </div>
+
+                </article>
+
+
+                <article class="overview-card">
+
+                    <div class="card-heading">
+                        <span>AVG. ORDER VALUE</span>
+                        <span class="bespoke-badge">Bespoke Rx</span>
+                    </div>
+
+                    <div class="card-value">
+                        <h2>₹41,200</h2>
+                        <span class="positive-badge">↑ 4.8%</span>
+                    </div>
+
+                    <div class="card-footer">
+                        Titanium & Mazzucchelli Editions
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- ANALYTICS -->
+            <section class="analytics-grid">
+
+                <!-- SALES CHART -->
+                <article class="analytics-card sales-chart-card">
+
+                    <div class="chart-summary">
+
+                        <div>
+                            <h2>1.2k</h2>
+                            <span>Total Collections</span>
+                        </div>
+
+                        <div>
+                            <h2>₹450k</h2>
+                            <span>Net Revenue</span>
+                        </div>
+
+                    </div>
+
+                    <div class="chart-container">
+
+                        <div class="chart-y-labels">
+                            <span>40k</span>
+                            <span>30k</span>
+                            <span>20k</span>
+                            <span>10k</span>
+                            <span>0k</span>
+                        </div>
+
+                        <svg viewBox="0 0 600 230" class="sales-chart" preserveAspectRatio="none">
+
+                            <defs>
+                                <linearGradient id="salesFill" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#626344" stop-opacity="0.15" />
+                                    <stop offset="100%" stop-color="#626344" stop-opacity="0" />
+                                </linearGradient>
+                            </defs>
+
+                            <line x1="0" y1="25" x2="600" y2="25" class="chart-grid-line" />
+                            <line x1="0" y1="70" x2="600" y2="70" class="chart-grid-line" />
+                            <line x1="0" y1="115" x2="600" y2="115" class="chart-grid-line" />
+                            <line x1="0" y1="160" x2="600" y2="160" class="chart-grid-line" />
+                            <line x1="0" y1="205" x2="600" y2="205" class="chart-grid-line" />
+
+                            <path
+                                d="M0 165 C55 135 90 130 145 125 S205 95 245 75 S305 120 350 130 S390 125 420 135 S480 155 510 145 S565 155 600 165 L600 205 L0 205 Z"
+                                class="chart-area" />
+
+                            <path
+                                d="M0 165 C55 135 90 130 145 125 S205 95 245 75 S305 120 350 130 S390 125 420 135 S480 155 510 145 S565 155 600 165"
+                                class="chart-line" />
+
+                            <path d="M0 185 C60 165 110 170 160 150 S230 140 280 130 S350 160 410 155 S500 170 600 180"
+                                class="chart-comparison-line" />
+
+                            <circle cx="245" cy="75" r="7" class="chart-point" />
+
+                        </svg>
+
+                    </div>
+
+                    <div class="chart-days">
+                        <span>Sun</span>
+                        <span>Mon</span>
+                        <strong>Tue</strong>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
+                    </div>
+
+                </article>
+
+
+                <!-- SALES PROGRESS -->
+                <article class="analytics-card progress-card">
+
+                    <h2>Sales Progress</h2>
+                    <p>This Week Benchmark</p>
+
+                    <div class="progress-circle">
+                        <div class="progress-inner">
+                            <strong>65.55%</strong>
+                            <span>+10% pace</span>
+                        </div>
+                    </div>
+
+                    <p class="progress-message">
+                        You succeed earn ₹8960 today, its higher than yesterday
+                    </p>
+
+                    <div class="progress-stats">
+
+                        <div>
+                            <small>TARGET</small>
+                            <strong>₹80k ↓</strong>
+                        </div>
+
+                        <div>
+                            <small>REVENUE</small>
+                            <strong>₹56k ↑</strong>
+                        </div>
+
+                        <div>
+                            <small>TODAY</small>
+                            <strong>₹38k ↑</strong>
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- BEST SELLING PRODUCTS -->
+            <section class="products-section">
+
+                <div class="products-heading">
+
+                    <div>
+                        <h2>Best selling product</h2>
+                        <p>High-frequency artisan handcrafted optical specs</p>
+                    </div>
+
+                    <div class="products-actions">
+                        <a href="/admin/products">Export Ledger</a>
+                        <a href="/admin/products" class="view-all-link">
+                            View All Vault Items →
+                        </a>
+                    </div>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table class="products-table">
+
+                        <thead>
+                            <tr>
+                                <th>PRODUCT</th>
+                                <th>TOTAL ORDER</th>
+                                <th>STATUS</th>
+                                <th>PRICE</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>
+                                    <div class="product-cell">
+                                        <span class="product-icon">∞</span>
+                                        <div>
+                                            <strong>The Versailles Acetate & Titanium Specs</strong>
+                                            <small>Japanese Beta-Titanium · Vintage Demi Amber</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>84</td>
+                                <td><span class="stock-status">● Stock</span></td>
+                                <td>₹42,499</td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <div class="product-cell">
+                                        <span class="product-icon">✣</span>
+                                        <div>
+                                            <strong>Celestial Pearl & Gold Choker (Optical Chain)</strong>
+                                            <small>18K Solid Plated Italian Fine Link</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>60</td>
+                                <td><span class="out-stock-status">● Stock out</span></td>
+                                <td>₹44,850</td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <div class="product-cell">
+                                        <span class="product-icon">◎</span>
+                                        <div>
+                                            <strong>Starlight 18K Gold Bangle Frame</strong>
+                                            <small>Handcrafted Cadore Archival Caliber</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>76</td>
+                                <td><span class="stock-status">● Stock</span></td>
+                                <td>₹72,900</td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <div class="product-cell">
+                                        <span class="product-icon">◇</span>
+                                        <div>
+                                            <strong>Royal Emerald & Diamond Pendant Loop</strong>
+                                            <small>Sabae Spec Lorgnette Companion</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>42</td>
+                                <td><span class="stock-status">● Stock</span></td>
+                                <td>₹81,850</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <footer class="dashboard-footer">
+        HANDCRAFTED IN JAPAN & ITALY · © 2026 ÉLAN SPECS LUXURY EYEWEAR. ALL RIGHTS RESERVED
+    </footer>
+
+</body>
+
+</html>

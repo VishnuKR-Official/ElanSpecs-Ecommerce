@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | ÉLAN SPECS</title>
+
+    <link rel="stylesheet" href="/css/admin/admin-auth.css">
+</head>
+
+<body>
+
+    <header class="admin-header">
+        <a href="/" class="return-link">← Return to Boutique</a>
+        <a href="/" class="brand-name">ÉLAN SPECS</a>
+    </header>
+
+    <main class="login-container">
+
+        <section class="login-content">
+
+            <p class="eyebrow">ÉLAN SPECS · PRIVATE ACCESS</p>
+
+            <h1>ADMINISTRATION</h1>
+
+            <p class="login-subtitle">
+                ELAN MANAGEMENT SYSTEM – ADMIN LOGIN
+            </p>
+
+            <% if (typeof error !=='undefined' && error) { %>
+                <div class="error-message">
+                    <%= error %>
+                </div>
+                <% } %>
+
+                    <% if (typeof cooldownSeconds !=='undefined' && cooldownSeconds> 0) { %>
+                        <p id="login-cooldown" data-seconds="<%= cooldownSeconds %>" role="status" aria-live="polite">
+                            Please wait before trying again.
+                        </p>
+                        <% } %>
+
+                            <% if (typeof message !=='undefined' && message) { %>
+                                <div class="success-message">
+                                    <%= message %>
+                                </div>
+                                <% } %>
+
+                                    <form action="/admin/auth/login" method="POST">
+
+                                        <div class="form-group">
+                                            <label for="email">EMAIL ID</label>
+
+                                            <input type="email" id="email" name="email"
+                                                placeholder="Enter your admin email"
+                                                value="<%= typeof email !== 'undefined' ? email : '' %>"
+                                                autocomplete="username" required>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="password">PASSWORD</label>
+
+                                            <div class="password-input-wrapper">
+                                                <input type="password" name="password" id="password"
+                                                    placeholder="Enter your password" autocomplete="current-password"
+                                                    required>
+
+                                                <button type="button" class="password-toggle" data-target="password"
+                                                    aria-label="Show password">
+                                                    <span class="eye-icon">Show</span>
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-options">
+                                            <a href="/admin/auth/forgot-password" class="forgot-link">
+                                                Forgot password?
+                                            </a>
+                                        </div>
+
+                                        <button type="submit" class="login-button">
+                                            Sign in to Admin Dashboard
+                                        </button>
+
+                                    </form>
+
+        </section>
+
+    </main>
+
+    <footer class="admin-footer">
+        <p>Handcrafted in Japan &amp; Italy</p>
+        <p>© <%= new Date().getFullYear() %> ÉLAN SPECS. All rights reserved.</p>
+    </footer>
+    <script>
+        document.querySelectorAll('.password-toggle').forEach((button) => {
+
+            button.addEventListener('click', () => {
+
+                const targetId = button.dataset.target;
+                const passwordInput = document.getElementById(targetId);
+
+                const isPasswordHidden = passwordInput.type === 'password';
+
+                passwordInput.type = isPasswordHidden ? 'text' : 'password';
+
+                button.querySelector('.eye-icon').textContent =
+                    isPasswordHidden ? 'Hide' : 'Show';
+
+                button.setAttribute(
+                    'aria-label',
+                    isPasswordHidden ? 'Hide password' : 'Show password'
+                );
+            });
+
+        });
+
+        // Admin login cooldown countdown
+        const cooldownElement = document.getElementById('login-cooldown');
+
+        if (cooldownElement) {
+
+            let remainingSeconds = Number(
+                cooldownElement.dataset.seconds
+            );
+
+            const loginButton = document.querySelector('.login-button');
+
+            if (loginButton) {
+                loginButton.disabled = true;
+            }
+
+            const updateCooldown = () => {
+
+                if (remainingSeconds <= 0) {
+                    cooldownElement.textContent =
+                        'You can try logging in again now.';
+
+                    if (loginButton) {
+                        loginButton.disabled = false;
+                        loginButton.textContent =
+                            'Sign in to Admin Dashboard';
+                    }
+
+                    return;
+                }
+
+                const minutes = Math.floor(remainingSeconds / 60);
+                const seconds = remainingSeconds % 60;
+
+                cooldownElement.textContent =
+                    `Please wait ${minutes}:${String(seconds).padStart(2, '0')} before trying again.`;
+
+                remainingSeconds--;
+                setTimeout(updateCooldown, 1000);
+            };
+
+            updateCooldown();
+        }
+    </script>
+</body>
+
+</html>

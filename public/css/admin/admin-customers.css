@@ -1,0 +1,982 @@
+
+/* =========================================
+   ÉLAN SPECS — CUSTOMER MANAGEMENT
+========================================= */
+
+.customers-main {
+    min-width: 0;
+    background: #faf9f5;
+}
+
+/* PAGE HEADER */
+
+.customers-header {
+    margin-bottom: 30px;
+    align-items: center;
+}
+
+.customers-eyebrow {
+    display: block;
+    margin-bottom: 9px;
+    color: #85856a;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.customers-header h1 {
+    margin: 0 0 8px;
+    color: #292a23;
+    font-size: 29px;
+    font-weight: 600;
+    letter-spacing: -0.7px;
+}
+
+.customers-header p {
+    margin: 0;
+    color: #85857d;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   OVERVIEW CARDS
+========================================= */
+
+.customer-overview {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 30px;
+}
+
+.customer-stat-card {
+    min-width: 0;
+    padding: 23px 22px;
+    background: #fff;
+    border: 1px solid #ecebe5;
+    border-radius: 9px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.customer-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(50, 48, 35, 0.055);
+}
+
+.customer-stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 19px;
+    color: #77776c;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.customer-stat-icon {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 8px;
+    background: #f2f1e9;
+    color: #666849;
+    font-size: 18px;
+}
+
+.customer-stat-card > strong {
+    display: block;
+    margin-bottom: 7px;
+    color: #303128;
+    font-size: 29px;
+    font-weight: 600;
+    letter-spacing: -1px;
+}
+
+.customer-stat-card > small {
+    color: #96958b;
+    font-size: 11px;
+}
+
+
+/* =========================================
+   CUSTOMER DIRECTORY
+========================================= */
+
+.customer-directory {
+    padding: 27px;
+    background: #fff;
+    border: 1px solid #ecebe5;
+    border-radius: 10px;
+}
+
+.directory-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.directory-heading h2 {
+    margin: 0 0 7px;
+    color: #303128;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.directory-heading p {
+    margin: 0;
+    color: #929188;
+    font-size: 12px;
+}
+
+.directory-count {
+    padding: 8px 13px;
+    border: 1px solid #e9e8df;
+    border-radius: 20px;
+    background: #faf9f5;
+    color: #68694f;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   SEARCH AND FILTERS
+========================================= */
+
+.customer-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 23px;
+}
+
+.customer-search {
+    display: flex;
+    flex: 1 1 280px;
+    align-items: center;
+    gap: 10px;
+    min-height: 43px;
+    padding: 0 13px;
+    border: 1px solid #e8e7df;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.customer-search > span {
+    color: #85856c;
+    font-size: 22px;
+}
+
+.customer-search input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #34342c;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.customer-search input::placeholder {
+    color: #aaa99f;
+}
+
+.customer-filters select {
+    min-height: 43px;
+    padding: 0 32px 0 12px;
+    border: 1px solid #e8e7df;
+    border-radius: 6px;
+    background: #fff;
+    color: #646459;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.customer-filter-button,
+.customer-reset-button {
+    display: inline-flex;
+    min-height: 43px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 17px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 12px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.customer-filter-button {
+    border: 1px solid #656749;
+    background: #656749;
+    color: #fff;
+}
+
+.customer-filter-button:hover {
+    background: #51533a;
+}
+
+.customer-reset-button {
+    border: 1px solid #e8e7df;
+    background: #fff;
+    color: #747468;
+}
+
+.customer-reset-button:hover {
+    background: #f6f5f0;
+}
+
+
+/* =========================================
+   CUSTOMER TABLE
+========================================= */
+
+.customer-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.customer-table {
+    width: 100%;
+    min-width: 1250px;
+    border-collapse: collapse;
+}
+
+.customer-table-wrapper {
+    scrollbar-width: thin;
+    scrollbar-color: #a5a78f #f1f1ed;
+}
+
+.customer-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.customer-table thead {
+    background: #f8f7f2;
+}
+
+.customer-table th {
+    padding: 15px 13px;
+    color: #77776b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+.customer-table td {
+    padding: 16px 13px;
+    border-bottom: 1px solid #efeee8;
+    color: #66665c;
+    font-size: 12px;
+}
+
+.customer-table tbody tr {
+    transition: background 0.15s ease;
+}
+
+.customer-table tbody tr:hover {
+    background: #fbfaf7;
+}
+
+.customer-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* CUSTOMER IDENTITY */
+
+.customer-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 215px;
+}
+
+.customer-avatar {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #ecebe3;
+}
+
+.customer-avatar-fallback {
+    display: grid;
+    place-items: center;
+    background: #eeeee4;
+    color: #656749;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.customer-name-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.customer-name-details strong {
+    color: #34342c;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.customer-name-details small {
+    color: #929187;
+    font-size: 10px;
+}
+
+.customer-id {
+    color: #77775f;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+}
+
+.unavailable-value {
+    color: #aaa99f !important;
+    text-align: center;
+}
+
+
+/* =========================================
+   ACCOUNT STATUS
+========================================= */
+
+.customer-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.customer-status::before {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    content: "";
+}
+
+.status-active {
+    background: #edf4ec;
+    color: #548052;
+}
+
+.status-blocked {
+    background: #f8eded;
+    color: #a45c58;
+}
+
+.status-pending_verification {
+    background: #f7f1e4;
+    color: #9b8047;
+}
+
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.customer-empty-state {
+    padding: 55px 20px !important;
+    text-align: center;
+    white-space: normal;
+}
+
+.customer-empty-state strong {
+    display: block;
+    margin-bottom: 8px;
+    color: #45453b;
+    font-size: 14px;
+}
+
+.customer-empty-state p {
+    margin: 0;
+    color: #99988d;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.customer-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid #efeee8;
+}
+
+.customer-pagination > span {
+    color: #89887e;
+    font-size: 11px;
+}
+
+.pagination-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pagination-actions a,
+.pagination-disabled {
+    display: inline-flex;
+    min-height: 34px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    border: 1px solid #e9e8df;
+    border-radius: 5px;
+    color: #62634a;
+    font-size: 11px;
+    text-decoration: none;
+}
+
+.pagination-actions a:hover {
+    background: #f4f3ec;
+}
+
+.pagination-disabled {
+    color: #b7b6ad;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+    .customer-overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .customer-directory {
+        padding: 21px;
+    }
+}
+
+@media (max-width: 700px) {
+    .customers-header h1 {
+        font-size: 24px;
+    }
+
+    .customer-overview {
+        gap: 11px;
+    }
+
+    .customer-stat-card {
+        padding: 17px 14px;
+    }
+
+    .customer-stat-card > strong {
+        font-size: 24px;
+    }
+
+    .customer-directory {
+        padding: 17px 13px;
+    }
+
+    .directory-heading {
+        align-items: flex-start;
+    }
+
+    .customer-filters {
+        align-items: stretch;
+    }
+
+    .customer-search,
+    .customer-filters select,
+    .customer-filter-button,
+    .customer-reset-button {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+
+    .customer-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 400px) {
+    .customer-overview {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Customer action buttons */
+.customer-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.customer-action-btn {
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 7px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.block-btn {
+    background: #fff2e8;
+    color: #a65320;
+    border-color: #f0d2bd;
+}
+
+.unblock-btn {
+    background: #edf5e9;
+    color: #456b36;
+    border-color: #cbdcc3;
+}
+
+.delete-btn {
+    background: #fceeee;
+    color: #a83232;
+    border-color: #edcccc;
+}
+
+.cancel-btn {
+    background: #f1f0eb;
+    color: #45463d;
+    border-color: #deddd5;
+}
+
+.confirm-btn {
+    background: #626b45;
+    color: #fff;
+}
+
+.customer-action-btn:hover {
+    filter: brightness(0.95);
+}
+
+.customer-action-btn:focus-visible {
+    outline: 2px solid #626b45;
+    outline-offset: 3px;
+}
+
+.action-unavailable {
+    color: #8b8b80;
+    font-size: 12px;
+}
+
+/* Confirmation modal */
+.customer-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(25, 27, 21, 0.55);
+}
+
+.customer-modal-overlay[hidden],
+.customer-action-feedback[hidden] {
+    display: none;
+}
+
+.customer-modal {
+    width: 100%;
+    max-width: 430px;
+    padding: 28px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 18px 55px rgba(0, 0, 0, 0.2);
+}
+
+.customer-modal h2 {
+    margin: 0 0 12px;
+    color: #303329;
+    font-size: 20px;
+}
+
+.customer-modal p {
+    margin: 0;
+    color: #6f7067;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+/* Action feedback */
+.customer-action-feedback {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1100;
+    max-width: 360px;
+    padding: 14px 18px;
+    border-radius: 8px;
+    background: #fceeee;
+    color: #a83232;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .customer-modal {
+        padding: 22px;
+    }
+
+    .modal-actions {
+        flex-wrap: wrap;
+    }
+}
+
+/* =========================================
+   ADD CUSTOMER MODAL
+========================================= */
+
+.directory-heading-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.add-customer-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 17px;
+    border: none;
+    border-radius: 7px;
+    background: #747b52;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.add-customer-button:hover {
+    background: #5f6542;
+}
+
+.add-customer-button span {
+    font-size: 19px;
+    line-height: 1;
+}
+
+.add-customer-modal {
+    max-width: 560px;
+}
+
+.add-customer-modal h2 {
+    margin: 0 0 8px;
+    color: #292b24;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.add-customer-description {
+    margin: 0 0 24px;
+    color: #77796f;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.add-customer-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.add-customer-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.add-customer-field label {
+    color: #44463d;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.add-customer-field input {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #dedfd8;
+    border-radius: 6px;
+    outline: none;
+    color: #292b24;
+    font-size: 13px;
+    transition: border-color 0.2s ease;
+}
+
+.add-customer-field input:focus {
+    border-color: #747b52;
+}
+
+.add-customer-field input::placeholder {
+    color: #aaa99f;
+}
+
+.add-customer-error {
+    margin: 16px 0 0;
+    color: #b33b35;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+    .directory-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .directory-heading-actions {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .add-customer-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .add-customer-modal {
+        padding: 22px;
+    }
+}
+
+/* =========================================
+   CUSTOMER ACTIVITY AND ACTION ALIGNMENT
+========================================= */
+
+.presence-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.presence-status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.presence-status.online {
+    background: #e8f4e9;
+    color: #287a3d;
+}
+
+.presence-status.online::before {
+    background: #35a853;
+}
+
+.presence-status.offline {
+    background: #f0f0ed;
+    color: #77796f;
+}
+
+.presence-status.offline::before {
+    background: #999b91;
+}
+
+/* Keep Block/Unblock and Delete in fixed positions */
+
+.customer-actions {
+    display: grid;
+    grid-template-columns: 85px 75px;
+    align-items: center;
+    gap: 10px;
+    min-width: 180px;
+}
+
+.customer-primary-action,
+.customer-delete-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Keep activity timestamps on one line */
+
+.customer-table td {
+    white-space: nowrap;
+}
+
+/* Add Customer button in page header */
+
+.customers-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.customers-header .add-customer-button {
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+    .customers-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* COMPACT CUSTOMER ACTION BUTTONS */
+
+.customer-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+.customer-primary-action,
+.customer-delete-action {
+    display: flex;
+    align-items: center;
+}
+
+.icon-action-btn {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.customer-delete-action .delete-btn {
+    padding: 8px 12px;
+    white-space: nowrap;
+}
+
+/* Keep action buttons on one line */
+.customer-table td:last-child {
+    white-space: nowrap;
+}
+
+/* DELETE ICON BUTTON */
+
+.delete-btn.icon-action-btn {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.delete-btn.icon-action-btn:hover {
+    transform: translateY(-1px);
+}
+
+/* FIXED CUSTOMER ACTION ALIGNMENT */
+
+.customer-actions {
+    display: grid;
+    grid-template-columns: 34px 34px;
+    align-items: center;
+    justify-content: start;
+    column-gap: 8px;
+    white-space: nowrap;
+}
+
+.customer-primary-action,
+.customer-delete-action {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Reserve the first column even when no Block button exists */
+.customer-primary-action:empty {
+    visibility: hidden;
+}
+
+.customer-actions .icon-action-btn {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Two-line pending verification status */
+.customer-status.status-pending_verification {
+    display: inline-block;
+    max-width: 100px;
+    line-height: 1.4;
+    white-space: normal;
+    text-align: center;
+}
+
+/* Separate date and time in customer activity timestamps */
+.customer-timestamp {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.timestamp-date {
+    color: #303846;
+    font-weight: 600;
+}
+
+.timestamp-time {
+    color: #7b8493;
+    font-size: 12px;
+}

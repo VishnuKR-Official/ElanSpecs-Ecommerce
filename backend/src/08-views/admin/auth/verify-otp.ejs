@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Verify OTP | ÉLAN SPECS</title>
+
+    <link rel="stylesheet" href="/css/admin/admin-auth.css">
+</head>
+
+<body>
+
+    <header class="admin-header">
+        <a href="/admin/auth/login" class="return-link">← Admin Login</a>
+        <a href="/" class="brand-name">ÉLAN SPECS</a>
+    </header>
+
+    <main class="login-container">
+        <section class="login-content">
+
+            <p class="eyebrow">ÉLAN SPECS · ACCOUNT RECOVERY</p>
+
+            <h1>VERIFY IDENTITY</h1>
+
+            <p class="login-subtitle">
+                Enter the six-digit verification code sent to your registered email address.
+            </p>
+
+            <% if (typeof message !== 'undefined' && message) { %>
+                <p class="success-message"><%= message %></p>
+            <% } %>
+
+            <% if (typeof error !== 'undefined' && error) { %>
+                <div class="error-message"><%= error %></div>
+            <% } %>
+
+            <form action="/admin/auth/verify-otp" method="POST">
+
+                <input
+                    type="hidden"
+                    name="email"
+                    value="<%= email %>"
+                >
+
+                <div class="form-group">
+                    <label for="otp">SIX-DIGIT VERIFICATION CODE</label>
+
+                    <input
+                        type="text"
+                        id="otp"
+                        name="otp"
+                        placeholder="Enter OTP"
+                        inputmode="numeric"
+                        autocomplete="one-time-code"
+                        pattern="[0-9]{6}"
+                        maxlength="6"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="login-button">
+                    Verify Code
+                </button>
+
+            </form>
+
+            <p
+                id="adminOtpExpiryCountdown"
+                class="otp-expiry-countdown"
+                aria-live="polite"
+            >
+                Your verification code expires after 10 minutes.
+            </p>
+
+            <div class="otp-resend-section">
+                <form action="/admin/auth/resend-otp" method="POST">
+                    <input
+                        type="hidden"
+                        name="email"
+                        value="<%= email %>"
+                    >
+
+                    <button
+                        type="submit"
+                        id="adminResendOtpButton"
+                        class="resend-otp-button"
+                    >
+                        Resend OTP
+                    </button>
+                </form>
+
+                <p
+                    id="adminResendCountdown"
+                    class="resend-countdown"
+                    aria-live="polite"
+                ></p>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="admin-footer">
+        <p>Handcrafted in Japan &amp; Italy</p>
+        <p>© <%= new Date().getFullYear() %> ÉLAN SPECS. All rights reserved.</p>
+    </footer>
+
+    <script>
+        (function () {
+            const initialExpiry = <%= (typeof expiresInSeconds === 'number' && expiresInSeconds >= 0) ? expiresInSeconds : 'null' %>;
+            const initialResend = <%= (typeof resendAfterSeconds === 'number' && resendAfterSeconds > 0) ? resendAfterSeconds : 0 %>;
+
+            const expiryEl = document.getElementById('adminOtpExpiryCountdown');
+            const resendBtn = document.getElementById('adminResendOtpButton');
+            const resendEl = document.getElementById('adminResendCountdown');
+
+            if (initialExpiry !== null && expiryEl) {
+                let remainingExpiry = initialExpiry;
+
+                const updateExpiry = () => {
+                    if (remainingExpiry <= 0) {
+                        expiryEl.textContent = 'OTP expired. Please request a new code.';
+                        clearInterval(expiryTimer);
+                        return;
+                    }
+
+                    const minutes = Math.floor(remainingExpiry / 60);
+                    const secs = remainingExpiry % 60;
+                    expiryEl.textContent =
+                        'OTP expires in ' + minutes + ':' + String(secs).padStart(2, '0');
+                    remainingExpiry--;
+                };
+
+                updateExpiry();
+                var expiryTimer = setInterval(updateExpiry, 1000);
+            }
+
+            if (resendBtn && resendEl) {
+                if (initialResend > 0) {
+                    let remainingResend = initialResend;
+                    resendBtn.disabled = true;
+
+                    const updateResend = () => {
+                        if (remainingResend <= 0) {
+                            resendBtn.disabled = false;
+                            resendEl.textContent = 'You can request a new code now.';
+                            clearInterval(resendTimer);
+                            return;
+                        }
+
+                        resendEl.textContent =
+                            'You can resend the code in ' + remainingResend + ' seconds.';
+                        remainingResend--;
+                    };
+
+                    updateResend();
+                    var resendTimer = setInterval(updateResend, 1000);
+                } else {
+                    resendBtn.disabled = false;
+                    resendEl.textContent = 'You can request a new code now.';
+                }
+            }
+        })();
+    </script>
+
+</body>
+</html>

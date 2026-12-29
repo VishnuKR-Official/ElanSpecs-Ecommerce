@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= statusCode %> - Access Restricted | ÉLAN SPECS</title>
+
+    <link rel="stylesheet" href="/css/admin/admin-access-denied.css">
+</head>
+<body>
+
+    <main class="access-page">
+        <div class="access-modal" role="alertdialog"
+             aria-modal="true"
+             aria-labelledby="access-title"
+             aria-describedby="access-message">
+
+            <div class="access-icon">
+                <%= statusCode %>
+            </div>
+
+            <p class="access-label">ÉLAN SPECS · ADMINISTRATION</p>
+
+            <h1 id="access-title"><%= title %></h1>
+
+            <p id="access-message"><%= message %></p>
+
+            <a class="access-button" href="<%= buttonUrl %>">
+                <%= buttonText %>
+            </a>
+
+            <p class="access-footer">
+                If you believe this is a mistake, please contact the administrator.
+            </p>
+
+        </div>
+    </main>
+
+</body>
+</html>
