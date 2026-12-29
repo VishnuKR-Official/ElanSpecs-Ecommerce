@@ -1,0 +1,186 @@
+
+/* ==========================================
+   ELAN SHARED FOOTER
+   Reused across customer pages
+========================================== */
+
+.elan-shared-footer {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.elan-shared-footer .main-footer {
+  width: 100%;
+  height: 315px;
+  position: relative;
+  background-color: #3d280a;
+}
+
+.elan-shared-footer .div-wrapper-3 {
+  position: absolute;
+  top: 76px;
+  left: 108px;
+}
+
+.elan-shared-footer .text-wrapper-10 {
+  font-family: "Cormorant Garamond", Helvetica;
+  font-weight: 400;
+  color: #ebe5d8;
+  font-size: 24px;
+  letter-spacing: 6px;
+  line-height: 32px;
+  white-space: nowrap;
+}
+
+.elan-shared-footer .text-wrapper-11 {
+  position: absolute;
+  top: 124px;
+  left: 108px;
+  width: 384px;
+}
+
+.elan-shared-footer .text-22 {
+  font-family: "Plus Jakarta Sans", Helvetica;
+  font-weight: 300;
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 19.5px;
+}
+
+.elan-shared-footer .img {
+  position: absolute;
+  top: 199px;
+  left: 108px;
+  width: 450px;
+  height: 40px;
+}
+
+.elan-shared-footer .div-2 {
+  position: absolute;
+  top: 76px;
+  left: 577px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.elan-shared-footer .text-wrapper-12,
+.elan-shared-footer .text-wrapper-15 {
+  font-family: "Plus Jakarta Sans", Helvetica;
+  font-weight: 600;
+  color: #c5a880;
+  font-size: 11px;
+  letter-spacing: 2.75px;
+  line-height: 16.5px;
+  white-space: nowrap;
+}
+
+.elan-shared-footer .list-2 {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.elan-shared-footer .text-wrapper-13,
+.elan-shared-footer .text-wrapper-14,
+.elan-shared-footer .text-wrapper-16,
+.elan-shared-footer .text-wrapper-17,
+.elan-shared-footer .shipping-returns {
+  font-family: "Plus Jakarta Sans", Helvetica;
+  font-weight: 400;
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.elan-shared-footer .heading-wrapper {
+  position: absolute;
+  top: 76px;
+  left: 765px;
+}
+
+.elan-shared-footer .item-2 {
+  position: absolute;
+  top: 109px;
+  left: 765px;
+}
+
+.elan-shared-footer .item-3 {
+  position: absolute;
+  top: 135px;
+  left: 765px;
+}
+
+.elan-shared-footer .shipping-returns-wrapper {
+  position: absolute;
+  top: 161px;
+  left: 765px;
+}
+
+.elan-shared-footer .copyright-bottom {
+  width: 100%;
+  min-height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background-color: #333433;
+  border-top: 1px solid #444444;
+}
+
+.elan-shared-footer .HANDCRAFTED-IN-JAPAN-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.elan-shared-footer .HANDCRAFTED-IN-JAPAN {
+  font-family: "Plus Jakarta Sans", Helvetica;
+  font-weight: 400;
+  font-size: 10px;
+  text-align: center;
+  letter-spacing: 2.5px;
+  line-height: 15px;
+}
+
+.elan-shared-footer .text-wrapper-18 {
+  font-weight: 300;
+  color: #e2efeb;
+  letter-spacing: 0.25px;
+}
+
+.elan-shared-footer .text-wrapper-19 {
+  font-weight: 500;
+  color: #e2efeb;
+  letter-spacing: 0.25px;
+}
+
+/* Responsive footer */
+@media (max-width: 768px) {
+  .elan-shared-footer .main-footer {
+    height: auto;
+    padding: 40px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .elan-shared-footer .div-wrapper-3,
+  .elan-shared-footer .text-wrapper-11,
+  .elan-shared-footer .img,
+  .elan-shared-footer .div-2,
+  .elan-shared-footer .heading-wrapper,
+  .elan-shared-footer .item-2,
+  .elan-shared-footer .item-3,
+  .elan-shared-footer .shipping-returns-wrapper {
+    position: static;
+    width: auto;
+    max-width: 100%;
+  }
+
+  .elan-shared-footer .HANDCRAFTED-IN-JAPAN {
+    font-size: 9px;
+  }
+}

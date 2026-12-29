@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Email | ELAN Specs</title>
+
+    <link rel="stylesheet" href="/css/shared/global.css">
+    <link rel="stylesheet" href="/css/customer/auth.css">
+</head>
+
+<body class="auth-page">
+    <main class="auth-container">
+
+        <a href="/" class="auth-brand">
+            <img
+                src="/assets/elan-customer-logo.svg"
+                alt="ELAN Specs"
+                class="auth-logo"
+            >
+            <p class="brand-tagline">A VISION OF ELEGANCE</p>
+        </a>
+
+        <section class="signup-card">
+
+            <div class="auth-heading">
+                <p class="eyebrow">EMAIL VERIFICATION</p>
+
+                <h1>Verify Your Email</h1>
+
+                <p class="auth-description">
+                    We've sent a six-digit verification code to
+                    <strong id="verificationEmail">your email address</strong>.
+                    Enter the code below to activate your ELAN account.
+                </p>
+            </div>
+
+            <form id="verifyOtpForm" novalidate>
+                <div class="form-group">
+                    <label for="otp">6-Digit Verification Code</label>
+
+                    <input
+                        type="text"
+                        id="otp"
+                        name="otp"
+                        class="otp-input"
+                        inputmode="numeric"
+                        autocomplete="one-time-code"
+                        maxlength="6"
+                        placeholder="Enter your 6-digit code"
+                        required
+                    >
+
+                    <small class="field-error" id="otpError"></small>
+<small
+    id="otpExpiryCountdown"
+    class="otp-countdown"
+    aria-live="polite"
+></small>
+                </div>
+
+                <div
+                    class="form-message"
+                    id="otpMessage"
+                    role="alert"
+                    aria-live="polite"
+                ></div>
+
+                <button
+                    type="submit"
+                    class="signup-submit-button"
+                    id="verifyOtpButton"
+                >
+                    VERIFY EMAIL
+                </button>
+            </form>
+
+            <div class="otp-resend-section">
+                <p>Didn't receive the code?</p>
+
+                <button
+                    type="button"
+                    id="resendOtpButton"
+                    disabled
+                >
+                    Resend OTP
+                </button>
+
+                <p id="resendCountdown" aria-live="polite">
+                    You can request another code shortly.
+                </p>
+            </div>
+
+            <p class="auth-switch">
+                Already verified?
+                <a href="/login">Sign in</a>
+            </p>
+
+        </section>
+
+        <footer class="auth-footer">
+            © <span id="currentYear"></span> ELAN Specs. All rights reserved.
+        </footer>
+
+    </main>
+
+    <script src="/js/customer/auth/verify-otp.js"></script>
+</body>
+</html>

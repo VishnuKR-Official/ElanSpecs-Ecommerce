@@ -1,0 +1,582 @@
+
+/* =========================================
+   ELAN SPECS - CUSTOMER AUTHENTICATION
+   Signup Page
+========================================= */
+
+.auth-page {
+    min-height: 100vh;
+    background-color: #f8f7f4;
+    color: #252525;
+    font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+/* Main layout */
+
+.auth-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 35px 20px 24px;
+}
+
+/* Brand section */
+
+.auth-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.auth-brand a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-logo {
+    width: 145px;
+    height: auto;
+    display: block;
+}
+
+.brand-tagline {
+    margin-top: 9px;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    color: #8b806e;
+}
+
+/* Signup card */
+
+.signup-card {
+    width: 100%;
+    max-width: 510px;
+    padding: 38px 42px;
+    background-color: #ffffff;
+    border: 1px solid #eae7e0;
+    box-shadow: 0 12px 45px rgba(37, 37, 37, 0.045);
+}
+
+/* Heading */
+
+.auth-heading {
+    text-align: center;
+    margin-bottom: 27px;
+}
+
+.eyebrow {
+    margin-bottom: 11px;
+    color: #a58b5d;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.auth-heading h1 {
+    margin: 0;
+    color: #262626;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 38px;
+    font-weight: 500;
+    line-height: 1.15;
+}
+
+.auth-description {
+    max-width: 350px;
+    margin: 12px auto 0;
+    color: #77736c;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* Google signup button */
+
+.google-signup-button {
+    width: 100%;
+    min-height: 47px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background-color: #ffffff;
+    border: 1px solid #dedbd4;
+    color: #343434;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.google-signup-button img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+.google-signup-button:hover {
+    background-color: #faf9f6;
+    border-color: #b9a37b;
+}
+
+/* Divider */
+
+/* Divider */
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 25px 0;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: #eae7e0;
+}
+
+.auth-divider p {
+    margin: 0;
+    color: #99948b;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    white-space: nowrap;
+}
+
+/* Form layout */
+
+#signupForm {
+    width: 100%;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    color: #34322e;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.optional-label {
+    margin-left: 5px;
+    color: #a58b5d;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+}
+
+.form-group input {
+    width: 100%;
+    height: 44px;
+    padding: 0 13px;
+    background-color: #ffffff;
+    border: 1px solid #dedbd4;
+    border-radius: 0;
+    outline: none;
+    color: #292929;
+    font-family: inherit;
+    font-size: 11px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input::placeholder {
+    color: #aaa69e;
+    font-size: 10px;
+}
+
+.form-group input:focus {
+    border-color: #a58b5d;
+    box-shadow: 0 0 0 2px rgba(165, 139, 93, 0.09);
+}
+
+.password-hint {
+    margin-top: 7px;
+    color: #89847b;
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.field-error {
+    display: block;
+    min-height: 0;
+    margin-top: 5px;
+    color: #bd4545;
+    font-size: 10px;
+}
+
+/* Form message */
+
+.form-message {
+    display: none;
+    margin: 5px 0 15px;
+    padding: 11px 13px;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.form-message.error {
+    display: block;
+    background-color: #fff3f1;
+    border: 1px solid #f0d0ca;
+    color: #a33b32;
+}
+
+.form-message.success {
+    display: block;
+    background-color: #f1f7f0;
+    border: 1px solid #d5e6d2;
+    color: #426c3f;
+}
+
+/* Create account button */
+
+.signup-submit-button {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 5px;
+    background-color: #292824;
+    border: 1px solid #292824;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.signup-submit-button:hover {
+    background-color: #a58b5d;
+    border-color: #a58b5d;
+}
+
+.signup-submit-button:disabled,
+.google-signup-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Login link */
+
+.auth-switch {
+    margin: 23px 0 0;
+    text-align: center;
+    color: #77736c;
+    font-size: 11px;
+}
+
+.auth-switch a {
+    margin-left: 4px;
+    color: #9a8052;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Footer */
+
+.auth-footer {
+    margin-top: 28px;
+    text-align: center;
+}
+
+.auth-footer p {
+    margin: 0;
+    color: #99948b;
+    font-size: 8px;
+    letter-spacing: 1.4px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+    .auth-container {
+        padding: 25px 15px 20px;
+    }
+
+    .auth-brand {
+        margin-bottom: 22px;
+    }
+
+    .auth-logo {
+        width: 125px;
+    }
+
+    .signup-card {
+        max-width: 450px;
+        padding: 30px 23px;
+    }
+
+    .auth-heading h1 {
+        font-size: 33px;
+    }
+}
+
+@media (max-width: 380px) {
+    .signup-card {
+        padding: 27px 17px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .auth-heading h1 {
+        font-size: 29px;
+    }
+
+    .auth-divider {
+        gap: 8px;
+    }
+
+    .auth-divider p {
+        font-size: 8px;
+    }
+}
+
+
+
+/* Password visibility toggle */
+
+.password-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-input-wrapper input {
+    padding-right: 45px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 13px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    border: none;
+    background: transparent;
+    color: #89847b;
+    cursor: pointer;
+}
+
+.password-toggle:hover {
+    color: #a58b5d;
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid #a58b5d;
+    outline-offset: 2px;
+}
+
+.eye-icon {
+    display: block;
+    width: 20px;
+    height: 20px;
+}
+
+
+/* =========================================
+   EMAIL OTP VERIFICATION
+========================================= */
+
+.otp-input {
+    text-align: center;
+    letter-spacing: 10px;
+    font-size: 22px !important;
+    font-weight: 600;
+    padding-left: 18px !important;
+}
+
+.otp-input::placeholder {
+    font-size: 13px;
+    letter-spacing: 1px;
+    font-weight: 400;
+}
+
+.otp-resend-section {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 13px;
+    color: #77736b;
+}
+
+.otp-resend-section > p:first-child {
+    margin-bottom: 8px;
+}
+
+.otp-resend-section button {
+    border: none;
+    background: transparent;
+    color: #a58b5d;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 5px 8px;
+    transition: color 0.2s ease;
+}
+
+.otp-resend-section button:hover:not(:disabled) {
+    color: #80683f;
+    text-decoration: underline;
+}
+
+.otp-resend-section button:disabled {
+    color: #aaa69e;
+    cursor: not-allowed;
+}
+
+#resendCountdown {
+    min-height: 18px;
+    margin-top: 5px;
+    font-size: 11px;
+    color: #99948a;
+}
+
+.otp-resend-section + .auth-switch {
+    margin-top: 22px;
+}
+
+
+
+/* =========================================
+   CUSTOMER LOGIN PAGE
+========================================= */
+
+.login-password-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.login-password-heading label {
+    margin-bottom: 0;
+}
+
+.forgot-password-link {
+    color: #a58b5d;
+    font-size: 11px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.forgot-password-link:hover {
+    color: #80683f;
+    text-decoration: underline;
+}
+
+/* Login form spacing */
+
+#loginForm .form-group {
+    margin-bottom: 20px;
+}
+
+/* Login button */
+
+#loginButton:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Login responsive layout */
+
+@media (max-width: 480px) {
+    .login-password-heading {
+        align-items: flex-start;
+    }
+
+    .forgot-password-link {
+        font-size: 10px;
+    }
+}
+
+
+/* =========================================
+   FORGOT PASSWORD PAGE
+========================================= */
+
+#forgotPasswordForm .form-group {
+    margin-bottom: 22px;
+}
+
+#forgotPasswordForm input:disabled {
+    background-color: #f4f2ee;
+    color: #89847b;
+    cursor: not-allowed;
+}
+
+#forgotPasswordButton:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Reset OTP input */
+
+#resetOtp {
+    text-align: center;
+    letter-spacing: 10px;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+#resetOtp::placeholder {
+    font-size: 13px;
+    letter-spacing: 1px;
+    font-weight: 400;
+}
+
+
+/* =========================================
+   RESET PASSWORD PAGE
+========================================= */
+
+#resetPasswordForm .form-group {
+    margin-bottom: 22px;
+}
+
+#resetPasswordButton:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Customer support link for blocked/deleted accounts */
+.account-support-link {
+    display: inline-block;
+    margin-top: 8px;
+    color: #8a7655;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.account-support-link:hover {
+    color: #202633;
+}
+

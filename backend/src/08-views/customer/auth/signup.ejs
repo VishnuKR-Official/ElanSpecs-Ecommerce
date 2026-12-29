@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create your ELAN Specs customer account.">
+    <title>Create Account | ELAN Specs</title>
+
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="stylesheet" href="/css/shared/global.css">
+    <link rel="stylesheet" href="/css/customer/auth.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-container">
+
+        <!-- Brand section -->
+        <section class="auth-brand">
+            <a href="/" aria-label="ELAN Specs home">
+                <img src="/assets/elan-customer-logo.svg" alt="ELAN Specs" class="auth-logo">
+            </a>
+
+            <p class="brand-tagline">THE ART OF SEEING</p>
+        </section>
+
+        <!-- Signup form section -->
+        <section class="signup-card">
+
+            <div class="auth-heading">
+                <p class="eyebrow">WELCOME TO ELAN</p>
+                <h1>Create Your Account</h1>
+                <p class="auth-description">
+                    Discover timeless eyewear. Create an account
+                    to begin your ELAN experience.
+                </p>
+            </div>
+
+          
+            <!-- Google Sign-In -->
+            <div id="googleSignupContainer" data-client-id="<%= googleClientId %>"></div>
+
+            <div id="googleAuthMessage" role="alert"></div>
+
+            <div class="auth-divider">
+                <span></span>
+                <p>OR CONTINUE WITH EMAIL</p>
+                <span></span>
+            </div>
+
+            <!-- Signup form -->
+            <form id="signupForm" novalidate>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" name="firstName" placeholder="Enter first name" minlength="2"
+                            maxlength="30" autocomplete="given-name" required>
+                        <small class="field-error" id="firstNameError"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" name="lastName" placeholder="Enter last name" minlength="1"
+                            maxlength="30" autocomplete="family-name" required>
+                        <small class="field-error" id="lastNameError"></small>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="name@example.com" autocomplete="email"
+                        required>
+                    <small class="field-error" id="emailError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">
+                        Mobile Number
+                        <span class="optional-label">OPTIONAL</span>
+                    </label>
+                    <input type="tel" id="phone" name="phone" placeholder="+91 9876543210" autocomplete="tel">
+                    <small class="field-error" id="phoneError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="password" name="password" placeholder="Create a strong password"
+                            autocomplete="new-password" required>
+
+                        <button type="button" class="password-toggle" data-target="password" aria-label="Show password"
+                            aria-pressed="false">
+                            <svg class="eye-icon" viewBox="0 0 24 24" width="20" height="20" fill="none"
+                                stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                                <circle cx="12" cy="12" r="3" />
+                            </svg>
+                        </button>
+                    </div>
+                    <small class="password-hint">
+                        Minimum 8 characters, including uppercase,
+                        lowercase and a number.
+                    </small>
+                    <small class="field-error" id="passwordError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="confirmPassword" name="confirmPassword"
+                            placeholder="Re-enter your password" autocomplete="new-password" required>
+
+                        <button type="button" class="password-toggle" data-target="confirmPassword"
+                            aria-label="Show password" aria-pressed="false">
+                            <svg class="eye-icon" viewBox="0 0 24 24" width="20" height="20" fill="none"
+                                stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                                <circle cx="12" cy="12" r="3" />
+                            </svg>
+                        </button>
+                    </div>
+                    <small class="field-error" id="confirmPasswordError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="referralCode">
+                        Referral Code
+                        <span class="optional-label">OPTIONAL</span>
+                    </label>
+                    <input type="text" id="referralCode" name="referralCode" placeholder="ELAN-XXXXXXXX">
+                    <small class="field-error" id="referralCodeError"></small>
+                </div>
+
+                <div class="form-message" id="signupMessage" role="alert" aria-live="polite"></div>
+
+                <button type="submit" class="signup-submit-button">
+                    CREATE ACCOUNT
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="/login">Sign in</a>
+            </p>
+
+        </section>
+
+        <footer class="auth-footer">
+            <p>&copy; <%= new Date().getFullYear() %> ELAN SPECS. ALL RIGHTS RESERVED.</p>
+        </footer>
+
+    </main>
+    <script src="/js/customer/auth/signup.js"></script>
+</body>
+
+</html>

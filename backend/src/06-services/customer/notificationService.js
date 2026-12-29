@@ -19,18 +19,46 @@ const createNotification = async ({
   return notification;
 };
 
+const isCouponNotificationActive = (notification, userId, now) => {
+    // Non-coupon notifications are always kept
+    if (!notification.relatedCoupon) {
+        return notification.type !== 'WELCOME_COUPON' &&
+            notification.type !== 'REFERRAL_REWARD';
+    }
+
+    const coupon = notification.relatedCoupon;
+    if (!coupon.isActive) return false;
+    if (!coupon.expiresAt || new Date(coupon.expiresAt) <= now) return false;
+
+    const userUsedCount = (coupon.usedBy || []).filter(
+        (entry) => String(entry.userId) === String(userId)
+    ).length;
+
+    const isUsed =
+        userUsedCount >= (coupon.usageLimitPerUser || 1) ||
+        (coupon.totalUsageLimit != null &&
+            coupon.currentUsedCount >= coupon.totalUsageLimit);
+
+    return !isUsed;
+};
+
 const getUserNotifications = async (userId, page = 1, limit = 10) => {
+    const now = new Date();
     const skip = (page - 1) * limit;
 
-    const [notifications, total] = await Promise.all([
-        Notification.find({ userId })
-            .populate("relatedCoupon", "code discountValue maxDiscountAmount")
-            .sort({ createdAt: -1 })
-            .skip(skip)
-            .limit(limit),
+    const allNotifications = await Notification.find({ userId })
+        .populate(
+            "relatedCoupon",
+            "code discountValue maxDiscountAmount isActive expiresAt usageLimitPerUser totalUsageLimit currentUsedCount usedBy"
+        )
+        .sort({ createdAt: -1 });
 
-        Notification.countDocuments({ userId })
-    ]);
+    const visibleNotifications = allNotifications.filter((n) =>
+        isCouponNotificationActive(n, userId, now)
+    );
+
+    const total = visibleNotifications.length;
+    const notifications = visibleNotifications.slice(skip, skip + limit);
 
     return {
         notifications,
@@ -66,12 +94,18 @@ const markNotificationAsRead = async (notificationId, userId) => {
 };
 
 const getUnreadNotificationCount = async (userId) => {
-    const count = await Notification.countDocuments({
+    const now = new Date();
+    const unreadNotifications = await Notification.find({
         userId,
         isRead: false
-    });
+    }).populate(
+        "relatedCoupon",
+        "isActive expiresAt usageLimitPerUser totalUsageLimit currentUsedCount usedBy"
+    );
 
-    return count;
+    return unreadNotifications.filter((n) =>
+        isCouponNotificationActive(n, userId, now)
+    ).length;
 };
 
 const markAllNotificationsAsRead = async (userId) => {

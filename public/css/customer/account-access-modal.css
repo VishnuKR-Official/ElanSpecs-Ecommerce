@@ -1,0 +1,117 @@
+
+/* =========================================
+   ELAN ACCOUNT ACCESS NOTIFICATION MODAL
+========================================= */
+
+.account-access-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(12, 18, 28, 0.72);
+    backdrop-filter: blur(5px);
+}
+
+.account-access-overlay[hidden] {
+    display: none;
+}
+
+.account-access-modal {
+    width: 100%;
+    max-width: 440px;
+    padding: 35px 30px;
+    background: #fff;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    animation: accountAccessEnter 0.25s ease-out;
+}
+
+.account-access-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fff0f0;
+    color: #c62828;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.account-access-modal h2 {
+    margin: 0 0 12px;
+    color: #202633;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.account-access-modal p {
+    margin: 0 0 25px;
+    color: #687080;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.account-access-button {
+    width: 100%;
+    min-height: 46px;
+    border: none;
+    border-radius: 7px;
+    background: #202633;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.account-access-button:hover {
+    background: #354155;
+}
+
+@keyframes accountAccessEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .account-access-modal {
+        padding: 28px 22px;
+    }
+
+    .account-access-modal h2 {
+        font-size: 20px;
+    }
+}
+
+/* Customer support link in account restriction modal */
+.account-access-support-link {
+    display: block;
+    margin: -8px 0 22px;
+    color: #8a7655;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.account-access-support-link:hover {
+    color: #202633;
+}
+
+.account-access-support-link[hidden] {
+    display: none;
+}
