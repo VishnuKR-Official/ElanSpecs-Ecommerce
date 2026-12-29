@@ -1,0 +1,2464 @@
+/* =========================================
+   ELAN CUSTOMER PROFILE DASHBOARD
+========================================= */
+
+.profile-page {
+    min-height: 100vh;
+    background: #f8f6f1;
+    color: #40382f;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Announcement bar */
+
+.profile-announcement {
+    min-height: 33px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 20px;
+    background: #d9c4a1;
+    color: #51412f;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    text-align: center;
+}
+
+/* Header */
+
+.profile-header {
+    min-height: 74px;
+    padding: 12px 40px;
+    display: grid;
+    grid-template-columns: 1fr minmax(220px, 420px) 1fr;
+    align-items: center;
+    gap: 25px;
+    background: #fff;
+    border-bottom: 1px solid #ece7de;
+}
+
+.profile-logo img {
+    display: block;
+    width: 110px;
+    height: auto;
+}
+
+.profile-search {
+    width: 100%;
+}
+
+.profile-search input {
+    width: 100%;
+    height: 36px;
+    padding: 0 15px;
+    border: 1px solid #e3ddd2;
+    background: #faf7f2;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+}
+
+.profile-search input:focus {
+    border-color: #a58b64;
+}
+
+.profile-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 22px;
+}
+
+.profile-header-actions a {
+    display: flex;
+    align-items: center;
+    color: #514638;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.profile-header-actions img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+/* Main navigation */
+
+.profile-main-navigation {
+    min-height: 42px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px 36px;
+    background: #fff;
+    border-bottom: 1px solid #ece7de;
+}
+
+.profile-main-navigation a {
+    color: #514638;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.7px;
+    transition: color 0.2s ease;
+}
+
+.profile-main-navigation a:hover {
+    color: #a1814e;
+}
+
+/* Dashboard layout */
+
+.profile-dashboard {
+    width: min(1400px, 100%);
+    margin: 0 auto;
+    padding: 55px 45px 80px;
+    display: grid;
+    grid-template-columns: 255px minmax(0, 1fr);
+    gap: 45px;
+    align-items: stretch;
+}
+
+/* Sidebar */
+
+.profile-sidebar {
+    background: #eee9df;
+    border: 1px solid #e5ded1;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    align-self: stretch;
+    box-sizing: border-box;
+}
+
+.sidebar-client-detail {
+    padding: 30px 20px 27px;
+    text-align: center;
+    border-bottom: 1px solid #ded5c7;
+}
+
+.sidebar-eyebrow,
+.profile-eyebrow {
+    color: #95836a;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.sidebar-avatar {
+    width: 68px;
+    height: 68px;
+    margin: 22px auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #d5c5ab;
+    color: #594a37;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+}
+
+.sidebar-client-detail h2 {
+    margin: 0 0 8px;
+    color: #40382f;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.sidebar-client-detail>p:last-child {
+    margin: 0;
+    color: #93836e;
+    font-size: 9px;
+    letter-spacing: 1.2px;
+}
+
+/* Sidebar navigation */
+
+.profile-sidebar-navigation {
+    padding: 12px 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-sidebar-navigation button,
+.profile-sidebar-navigation a {
+    min-height: 47px;
+    padding: 12px 23px;
+    display: block;
+    border: none;
+    border-left: 3px solid transparent;
+    background: transparent;
+    color: #6b6257;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.2px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+    text-decoration: none;
+    color: inherit;
+}
+
+.profile-sidebar-navigation button:hover,
+.profile-sidebar-navigation a:hover {
+    background: #e6dfd3;
+    color: #8a6c42;
+}
+
+.profile-sidebar-navigation button.active {
+    border-left-color: #98794d;
+    background: #e4dccf;
+    color: #755b37;
+    font-weight: 700;
+}
+
+/* Main content */
+
+.profile-content {
+    min-width: 0;
+    align-self: stretch;
+}
+
+.profile-section {
+    display: none;
+}
+
+.profile-section.active {
+    display: block;
+}
+
+.profile-welcome {
+    margin-bottom: 32px;
+}
+
+.profile-welcome h1,
+.profile-section>h1 {
+    margin: 10px 0;
+    color: #41382e;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 500;
+}
+
+.profile-welcome>p:last-child,
+.profile-section>p {
+    color: #81786d;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* Personal details panel */
+
+.profile-personal-details {
+    padding: 35px;
+    background: #fff;
+    border: 1px solid #ebe5db;
+}
+
+.profile-personal-details h2 {
+    margin: 0 0 30px;
+    color: #514638;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.profile-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 22px;
+}
+
+.profile-form-group[hidden],
+#currentPasswordGroup[hidden] {
+    display: none;
+}
+
+.profile-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.profile-form-group label {
+    color: #766b5e;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+}
+
+.profile-form-group input {
+    width: 100%;
+    min-height: 43px;
+    padding: 0 13px;
+    border: 1px solid #e6e0d7;
+    background: #fcfbf9;
+    color: #514638;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.profile-form-group input:focus {
+    border-color: #a58b64;
+}
+
+.profile-form-group input[readonly] {
+    background: #f1eee8;
+    color: #8c8479;
+    cursor: not-allowed;
+}
+
+/* Form actions */
+
+.profile-form-actions {
+    margin-top: 35px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.profile-form-actions button {
+    min-height: 43px;
+    padding: 0 25px;
+    font-family: inherit;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#discardProfile {
+    border: 1px solid #d9d0c3;
+    background: transparent;
+    color: #716657;
+}
+
+#discardProfile:hover {
+    background: #f4f0e9;
+}
+
+#saveProfile {
+    border: 1px solid #514638;
+    background: #514638;
+    color: #fff;
+}
+
+#saveProfile:hover {
+    border-color: #826b49;
+    background: #826b49;
+}
+
+#profileMessage {
+    margin-top: 18px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+    .profile-header {
+        grid-template-columns: 1fr 1fr;
+        padding: 15px 25px;
+    }
+
+    .profile-search {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .profile-dashboard {
+        padding: 35px 25px 60px;
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 25px;
+    }
+
+    .profile-personal-details {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 650px) {
+    .profile-header {
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .profile-logo img {
+        width: 90px;
+    }
+
+    .profile-header-actions {
+        gap: 12px;
+    }
+
+    .profile-header-account {
+        display: none !important;
+    }
+
+    .profile-main-navigation {
+        gap: 12px 18px;
+    }
+
+    .profile-main-navigation a {
+        font-size: 9px;
+    }
+
+    .profile-dashboard {
+        padding: 25px 15px 45px;
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .profile-sidebar {
+        width: 100%;
+    }
+
+    .sidebar-client-detail {
+        padding: 20px;
+    }
+
+    .sidebar-avatar {
+        margin: 12px auto;
+    }
+
+    .profile-sidebar-navigation {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .profile-sidebar-navigation button,
+    .profile-sidebar-navigation a {
+        padding: 12px;
+        font-size: 9px;
+    }
+
+    .profile-welcome h1 {
+        font-size: 32px;
+    }
+
+    .profile-personal-details {
+        padding: 22px 17px;
+    }
+
+    .profile-form-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .profile-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .profile-form-actions button {
+        width: 100%;
+    }
+}
+
+
+/* =========================================
+   PROFILE PICTURE MANAGEMENT
+========================================= */
+
+.profile-photo-panel {
+    margin-bottom: 25px;
+    padding: 30px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    background: #fff;
+    border: 1px solid #ebe5db;
+}
+
+.profile-photo-information h2 {
+    margin: 10px 0;
+    color: #514638;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.profile-photo-information>p:last-child {
+    color: #81786d;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.profile-photo-controls {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.profile-photo-preview {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e5ded1;
+    border-radius: 50%;
+    background: #d5c5ab;
+    color: #594a37;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+}
+
+.profile-photo-preview img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.profile-photo-preview img[hidden],
+#profilePhotoInitials[hidden] {
+    display: none;
+}
+
+.profile-photo-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.profile-photo-actions button {
+    min-height: 38px;
+    padding: 0 18px;
+    border: 1px solid #514638;
+    background: #514638;
+    color: #fff;
+    font-family: inherit;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.profile-photo-actions button:hover {
+    border-color: #826b49;
+    background: #826b49;
+}
+
+#deleteProfileImage {
+    border-color: #d9d0c3;
+    background: transparent;
+    color: #716657;
+}
+
+#deleteProfileImage:hover {
+    background: #f4f0e9;
+}
+
+.profile-photo-actions button[hidden] {
+    display: none;
+}
+
+#profileImageMessage {
+    margin: 0;
+    color: #716657;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.profile-photo-actions small {
+    color: #958b7e;
+    font-size: 10px;
+}
+
+/* Responsive profile picture panel */
+
+@media (max-width: 900px) {
+    .profile-photo-panel {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 650px) {
+    .profile-photo-panel {
+        padding: 22px 17px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .profile-photo-controls {
+        width: 100%;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .profile-photo-preview {
+        width: 85px;
+        height: 85px;
+        font-size: 29px;
+    }
+
+    .profile-photo-actions {
+        min-width: 0;
+    }
+}
+
+/* =========================================
+   ELAN CONFIRMATION MODAL
+========================================= */
+
+.profile-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(35, 30, 24, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+.profile-modal-overlay[hidden] {
+    display: none;
+}
+
+.profile-confirm-modal {
+    width: min(440px, 100%);
+    padding: 30px;
+    background: #f8f6f1;
+    border: 1px solid #e5ded1;
+    box-shadow: 0 18px 55px rgba(0, 0, 0, 0.2);
+    animation: profileModalEnter 0.2s ease-out;
+}
+
+@keyframes profileModalEnter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.profile-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.profile-modal-header span {
+    color: #95836a;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.profile-modal-header button {
+    width: 30px;
+    height: 30px;
+    border: none;
+    background: transparent;
+    color: #716657;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.profile-confirm-modal h2 {
+    margin: 0 0 12px;
+    color: #40382f;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 29px;
+    font-weight: 500;
+}
+
+.profile-confirm-modal>p {
+    margin: 0;
+    color: #81786d;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.profile-modal-actions {
+    margin-top: 28px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.profile-modal-actions button {
+    min-height: 42px;
+    padding: 0 20px;
+    font-family: inherit;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#cancelProfileModal {
+    border: 1px solid #d9d0c3;
+    background: transparent;
+    color: #716657;
+}
+
+#cancelProfileModal:hover {
+    background: #eee9df;
+}
+
+#confirmProfileModal {
+    border: 1px solid #514638;
+    background: #514638;
+    color: #fff;
+}
+
+#confirmProfileModal:hover {
+    border-color: #826b49;
+    background: #826b49;
+}
+
+#confirmProfileModal:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+    .profile-confirm-modal {
+        padding: 24px 20px;
+    }
+
+    .profile-modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .profile-modal-actions button {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   SIDEBAR LOGOUT SEPARATION
+========================================= */
+
+#logoutButton {
+    display: block;
+    width: 100%;
+    min-height: 47px;
+    margin-top: auto;
+    padding: 12px 23px;
+
+    border: none;
+    border-top: 1px solid #d5cbbb;
+    border-left: 3px solid transparent;
+
+    background: transparent;
+    color: #8a6c42;
+
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-align: left;
+
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+#logoutButton:hover {
+    background: #e6dfd3;
+    color: #514638;
+}
+
+/* =========================================
+   ELAN ACCOUNT SETTINGS
+========================================= */
+
+#section-settings .profile-section-heading {
+    margin-bottom: 28px;
+}
+
+#section-settings .profile-section-heading h1 {
+    margin-bottom: 8px;
+}
+
+#section-settings .settings-panel {
+    margin-bottom: 22px;
+    padding: 28px;
+    background: #fff;
+    border: 1px solid #e5ded1;
+}
+
+.settings-panel-heading {
+    margin-bottom: 24px;
+}
+
+.settings-panel-heading h2 {
+    margin: 5px 0 8px;
+    color: #40382f;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.settings-panel-heading p:last-child {
+    margin: 0;
+    color: #81786d;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+#section-settings .profile-form-group {
+    margin-bottom: 18px;
+}
+
+#section-settings .profile-form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #716657;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+}
+
+#section-settings .profile-form-group input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 13px;
+    box-sizing: border-box;
+    border: 1px solid #e5ded1;
+    background: #faf9f6;
+    color: #514638;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+#section-settings .profile-form-group input:focus {
+    border-color: #98794d;
+}
+
+#section-settings .settings-panel form button:not(.password-toggle),
+#addAddressButton {
+    min-height: 43px;
+    padding: 0 22px;
+    border: 1px solid #514638;
+    background: #514638;
+    color: #fff;
+    font-family: inherit;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#section-settings .settings-panel form button:not(.password-toggle):hover,
+#addAddressButton:hover {
+    border-color: #826b49;
+    background: #826b49;
+}
+
+#section-settings #emailOtpSection {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid #e5ded1;
+}
+
+#section-settings #emailOtpSection:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+#section-settings #emailOtpSection .profile-form-group {
+    width: 100%;
+    margin-bottom: 0;
+}
+
+#section-settings #emailOtpSection .otp-countdown {
+    display: block;
+    color: #81786d;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+#section-settings .otp-resend-section {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+}
+
+#section-settings #resendEmailOtpButton {
+    min-height: 36px;
+    padding: 0 16px;
+    border: 1px solid #cbbda7;
+    background: transparent;
+    color: #514638;
+}
+
+#section-settings #resendEmailOtpButton:hover:not(:disabled) {
+    border-color: #826b49;
+    background: #f5f0e8;
+    color: #514638;
+}
+
+#section-settings #resendEmailOtpButton:disabled {
+    border-color: #e0d7ca;
+    background: #faf8f5;
+    color: #a39a8e;
+    cursor: not-allowed;
+}
+
+#section-settings #emailOtpResendCountdown {
+    margin: 0;
+    color: #81786d;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+#section-settings #verifyEmailOtpButton {
+    margin-top: 4px;
+}
+
+#section-settings #emailSettingsMessage,
+#section-settings #passwordSettingsMessage {
+    margin-top: 16px;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+#savedAddressesList {
+    margin-bottom: 20px;
+    color: #81786d;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Account deletion panel */
+
+#section-settings .settings-danger-panel {
+    margin-bottom: 0;
+    border-color: #e2d5ce;
+    background: #fcfaf8;
+}
+
+.settings-danger-panel>p {
+    margin: 0 0 22px;
+    color: #81786d;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+#deleteAccountButton {
+    min-height: 43px;
+    padding: 0 22px;
+    border: 1px solid #9a6258;
+    background: transparent;
+    color: #9a6258;
+    font-family: inherit;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#deleteAccountButton:hover {
+    background: #9a6258;
+    color: #fff;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+    #section-settings .settings-panel {
+        padding: 21px 17px;
+    }
+
+    .settings-panel-heading h2 {
+        font-size: 23px;
+    }
+
+    #section-settings .settings-panel form button,
+    #addAddressButton,
+    #deleteAccountButton {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   ELAN DELIVERY ADDRESS FORM
+========================================= */
+
+.settings-address-form {
+    margin: 22px 0;
+    padding: 24px;
+    border: 1px solid #e5ded1;
+    background: #faf9f6;
+}
+
+.settings-address-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 20px;
+}
+
+#section-settings .settings-address-grid .profile-form-group {
+    margin-bottom: 18px;
+}
+
+#section-settings .settings-address-grid select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 13px;
+    box-sizing: border-box;
+    border: 1px solid #e5ded1;
+    border-radius: 0;
+    background: #fff;
+    color: #514638;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    cursor: pointer;
+}
+
+#section-settings .settings-address-grid select:focus {
+    border-color: #98794d;
+}
+
+.settings-default-address {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 4px 0 22px;
+    color: #716657;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.settings-default-address input {
+    accent-color: #826b49;
+}
+
+.settings-address-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.settings-address-actions button {
+    min-height: 43px;
+    padding: 0 22px;
+    border: 1px solid #514638;
+    background: #514638;
+    color: #fff;
+    font-family: inherit;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.settings-address-actions button:hover {
+    background: #826b49;
+    border-color: #826b49;
+}
+
+.settings-address-actions #cancelAddressButton {
+    border-color: #d9d0c3;
+    background: transparent;
+    color: #716657;
+}
+
+.settings-address-actions #cancelAddressButton:hover {
+    background: #eee9df;
+}
+
+#addressSettingsMessage {
+    margin-top: 12px;
+    font-size: 11px;
+}
+
+@media (max-width: 600px) {
+    .settings-address-form {
+        padding: 18px 14px;
+    }
+
+    .settings-address-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-address-actions {
+        flex-direction: column;
+    }
+
+    .settings-address-actions button {
+        width: 100%;
+    }
+}
+
+
+/* ========================================
+   GOOGLE ACCOUNT CONNECTION
+======================================== */
+
+.google-account-connection {
+    margin-top: 28px;
+    padding: 24px;
+    background: #f8f5ef;
+    border: 1px solid #e5ded2;
+    border-radius: 8px;
+}
+
+.google-account-connection-info h3 {
+    margin: 0 0 10px;
+    color: #493a2e;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.google-account-connection-info>p {
+    margin: 0 0 18px;
+    color: #75685b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.google-connection-guidance {
+    padding: 16px 18px;
+    background: #fffdf9;
+    border: 1px solid #e9e2d7;
+    border-radius: 6px;
+}
+
+.google-connection-guidance h4 {
+    margin: 0 0 10px;
+    color: #493a2e;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.google-connection-guidance ul {
+    margin: 0;
+    padding-left: 20px;
+    color: #75685b;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.google-connection-guidance li {
+    padding-left: 4px;
+    margin-bottom: 5px;
+}
+
+.google-connection-guidance li:last-child {
+    margin-bottom: 0;
+}
+
+.google-connection-note {
+    margin: 16px 0 0 !important;
+    color: #817568 !important;
+    font-size: 12px !important;
+    line-height: 1.6 !important;
+}
+
+#googleConnectionStatus {
+    margin: 18px 0 12px;
+    color: #665747;
+    font-size: 13px;
+}
+
+#linkGoogleAccountButton {
+    margin-top: 12px;
+}
+
+#googleConnectionMessage {
+    margin: 12px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* Forgot password link beside current password */
+
+.password-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.password-label-row label {
+    margin-bottom: 0;
+}
+
+.forgot-password-link {
+    color: #8a7358;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.forgot-password-link:hover {
+    color: #493a2e;
+    text-decoration: underline;
+}
+
+/* Password settings description */
+#passwordSettingsDescription {
+    display: block;
+    max-width: 520px;
+    margin: 12px 0 22px;
+    color: #77716a;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.8;
+    letter-spacing: 0.2px;
+}
+
+/* Saved delivery address separation */
+#savedAddressesList {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.settings-address-card {
+    padding: 22px 0;
+    border-bottom: 1px solid #e5e0da;
+}
+
+.settings-address-card:first-child {
+    padding-top: 12px;
+}
+
+.settings-address-card:last-child {
+    border-bottom: none;
+    padding-bottom: 22px;
+}
+
+/* Address heading */
+.settings-address-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.settings-address-card-heading h3 {
+    margin: 0;
+}
+
+/* Address details */
+.settings-address-card>p {
+    margin: 0 0 16px;
+    max-width: 650px;
+    color: #77716a;
+    font-size: 13px;
+    line-height: 1.9;
+    letter-spacing: 0.2px;
+}
+
+/* Address action buttons */
+.settings-address-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+/* =========================================
+   DELETE ACCOUNT CONFIRMATION MODAL
+========================================= */
+
+#deleteAccountModal[hidden] {
+    display: none;
+}
+
+#deleteAccountModal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(30, 25, 20, 0.58);
+}
+
+#deleteAccountModal .profile-modal {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    padding: 42px;
+    background: #fff;
+    border: 1px solid #e5ded1;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.18);
+}
+
+#deleteAccountModal .profile-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    border: none;
+    background: transparent;
+    color: #77716a;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+#deleteAccountModal .profile-eyebrow {
+    margin-bottom: 12px;
+    color: #9b604f;
+    font-size: 11px;
+    letter-spacing: 1.8px;
+}
+
+#deleteAccountModal h2 {
+    margin: 0 0 18px;
+    color: #302820;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+#deleteAccountModal .profile-modal p {
+    color: #77716a;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+#deleteAccountModal #deleteAccountMessage {
+    min-height: 18px;
+    color: #a13e32;
+    font-size: 12px;
+}
+
+#deleteAccountModal .profile-modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+#deleteAccountModal .profile-modal-actions button {
+    min-height: 44px;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+#deleteAccountModal #cancelDeleteAccount {
+    border: 1px solid #d8d0c5;
+    background: #fff;
+    color: #493f35;
+}
+
+#deleteAccountModal #confirmDeleteAccount {
+    border: 1px solid #9b604f;
+    background: #9b604f;
+    color: #fff;
+}
+
+#deleteAccountModal #confirmDeleteAccount:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 520px) {
+    #deleteAccountModal .profile-modal {
+        padding: 32px 24px;
+    }
+
+    #deleteAccountModal .profile-modal-actions {
+        flex-direction: column;
+    }
+
+    #deleteAccountModal .profile-modal-actions button {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   DELETE SAVED ADDRESS CONFIRMATION MODAL
+========================================= */
+
+#deleteAddressModal[hidden] {
+    display: none;
+}
+
+#deleteAddressModal {
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(30, 25, 20, 0.58);
+}
+
+#deleteAddressModal .profile-modal {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    padding: 42px;
+    background: #fff;
+    border: 1px solid #e5ded1;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.18);
+}
+
+#deleteAddressModal .profile-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    border: none;
+    background: transparent;
+    color: #77716a;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+#deleteAddressModal .profile-eyebrow {
+    margin-bottom: 12px;
+    color: #9b604f;
+    font-size: 11px;
+    letter-spacing: 1.8px;
+}
+
+#deleteAddressModal h2 {
+    margin: 0 0 18px;
+    color: #302820;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+#deleteAddressModal .profile-modal p {
+    color: #77716a;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+#deleteAddressModal #deleteAddressDetails {
+    padding: 12px 15px;
+    background: #f8f6f2;
+    border-left: 2px solid #9b604f;
+    color: #493f35;
+}
+
+#deleteAddressModal #deleteAddressMessage {
+    min-height: 18px;
+    color: #a13e32;
+    font-size: 12px;
+}
+
+#deleteAddressModal .profile-modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+#deleteAddressModal .profile-modal-actions button {
+    min-height: 44px;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+#deleteAddressModal #cancelDeleteAddress {
+    border: 1px solid #d8d0c5;
+    background: #fff;
+    color: #493f35;
+}
+
+#deleteAddressModal #confirmDeleteAddress {
+    border: 1px solid #9b604f;
+    background: #9b604f;
+    color: #fff;
+}
+
+#deleteAddressModal #confirmDeleteAddress:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 520px) {
+    #deleteAddressModal .profile-modal {
+        padding: 32px 24px;
+    }
+
+    #deleteAddressModal .profile-modal-actions {
+        flex-direction: column;
+    }
+
+    #deleteAddressModal .profile-modal-actions button {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   FORM VALIDATION
+========================================= */
+
+.input-invalid {
+    border: 1px solid #c62828 !important;
+    outline: none !important;
+    box-shadow: 0 0 0 2px rgba(198, 40, 40, 0.10) !important;
+}
+
+.field-error {
+    display: block;
+    color: #c62828;
+    font-size: 12px;
+    margin-top: 5px;
+    line-height: 1.4;
+}
+
+
+
+/* =========================================
+   ELAN — PREMIUM REFER & EARN EXPERIENCE
+========================================= */
+
+#section-referrals {
+    width: 100%;
+    min-height: 680px;
+    padding: 35px 45px 65px;
+    color: #41382e;
+}
+
+/* Main heading */
+
+#section-referrals > h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(46px, 5vw, 66px);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    margin: 0 0 14px;
+    color: #40372e;
+}
+
+#section-referrals > .referral-intro {
+    max-width: 720px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: #81766a;
+    margin-bottom: 42px;
+}
+
+/* Main referral card */
+
+#section-referrals .referral-card {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    min-height: 310px;
+    padding: 48px 50px;
+    margin-bottom: 55px;
+    background: linear-gradient(125deg, #eae3d5, #f4f0e7 65%, #e5dac8);
+    border: 1px solid #d8cbb7;
+    box-shadow: 0 18px 45px rgba(75, 59, 39, 0.08);
+}
+
+#section-referrals .referral-card::after {
+    content: "ELAN";
+    position: absolute;
+    right: -12px;
+    bottom: -42px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 180px;
+    font-weight: 500;
+    letter-spacing: 12px;
+    color: rgba(137, 112, 76, 0.055);
+    pointer-events: none;
+}
+
+#section-referrals .referral-card-heading {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 30px;
+}
+
+#section-referrals .referral-card-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 500;
+    margin: 0 0 8px;
+    color: #44392c;
+}
+
+#section-referrals .referral-card-heading p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #817565;
+    margin: 0;
+}
+
+/* Referral code display */
+
+#section-referrals .referral-code-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    max-width: 650px;
+    min-height: 78px;
+    padding: 12px 14px 12px 25px;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid #d7c8b1;
+}
+
+#section-referrals #customerReferralCode {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #54432e;
+    overflow-wrap: anywhere;
+}
+
+#section-referrals #copyReferralCode {
+    flex-shrink: 0;
+    min-width: 145px;
+    min-height: 49px;
+    padding: 12px 20px;
+    border: 1px solid #806744;
+    background: #806744;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+#section-referrals #copyReferralCode:hover {
+    background: transparent;
+    color: #806744;
+}
+
+#section-referrals .referral-copy-message {
+    position: relative;
+    z-index: 1;
+    min-height: 20px;
+    margin: 13px 0 0;
+    font-size: 12px;
+    letter-spacing: 0.4px;
+    color: #61744f;
+}
+
+/* How it works */
+
+#section-referrals .referral-info {
+    width: 100%;
+}
+
+#section-referrals .referral-info h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 500;
+    margin: 0 0 28px;
+    color: #44392e;
+}
+
+#section-referrals .referral-info ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    counter-reset: referral-step;
+}
+
+#section-referrals .referral-info li {
+    position: relative;
+    min-height: 175px;
+    padding: 28px 24px;
+    background: #f1eee7;
+    border: 1px solid #e5ded2;
+    color: #6f6559;
+    font-size: 14px;
+    line-height: 1.9;
+    counter-increment: referral-step;
+}
+
+#section-referrals .referral-info li::before {
+    content: "0" counter(referral-step);
+    display: block;
+    margin-bottom: 17px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 31px;
+    line-height: 1;
+    color: #a18458;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    #section-referrals {
+        padding: 30px 25px 50px;
+    }
+
+    #section-referrals .referral-card {
+        padding: 35px 30px;
+    }
+
+    #section-referrals .referral-info ol {
+        grid-template-columns: 1fr;
+    }
+
+    #section-referrals .referral-info li {
+        min-height: 120px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    #section-referrals {
+        padding: 25px 16px 40px;
+    }
+
+    #section-referrals > h1 {
+        font-size: 43px;
+    }
+
+    #section-referrals > .referral-intro {
+        font-size: 13px;
+        margin-bottom: 28px;
+    }
+
+    #section-referrals .referral-card {
+        padding: 28px 18px;
+        min-height: auto;
+        margin-bottom: 38px;
+    }
+
+    #section-referrals .referral-card-heading h2,
+    #section-referrals .referral-info h2 {
+        font-size: 32px;
+    }
+
+    #section-referrals .referral-code-container {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 18px;
+        gap: 16px;
+    }
+
+    #section-referrals #customerReferralCode {
+        font-size: 27px;
+        text-align: center;
+        letter-spacing: 2px;
+    }
+
+    #section-referrals #copyReferralCode {
+        width: 100%;
+    }
+
+    #section-referrals .referral-info li {
+        padding: 24px 20px;
+    }
+}
+
+
+/* =========================================
+   ELAN — PREMIUM ADDRESS OVERVIEW
+========================================= */
+
+.elan-address-overview {
+    width: 100%;
+    min-height: 680px;
+    padding: 35px 45px 65px;
+    color: #40372e;
+}
+
+.address-overview-heading {
+    max-width: 760px;
+    margin-bottom: 42px;
+}
+
+.address-overview-heading h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(46px, 5vw, 66px);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    margin: 0 0 15px;
+    color: #40372e;
+}
+
+.address-overview-heading > p:last-child {
+    max-width: 650px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: #81766a;
+}
+
+.address-overview-card {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    padding: 48px 50px;
+    background: linear-gradient(125deg, #eae3d5, #f5f1e9 65%, #e5dac8);
+    border: 1px solid #d8cbb7;
+    box-shadow: 0 18px 45px rgba(75, 59, 39, 0.08);
+}
+
+.address-overview-card::after {
+    content: "ELAN";
+    position: absolute;
+    right: -12px;
+    bottom: -42px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 180px;
+    font-weight: 500;
+    letter-spacing: 12px;
+    color: rgba(137, 112, 76, 0.055);
+    pointer-events: none;
+}
+
+.address-overview-icon {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 28px;
+    border: 1px solid #b9a587;
+    border-radius: 50%;
+    color: #806744;
+    font-size: 34px;
+}
+
+.address-overview-card > .profile-eyebrow,
+.address-overview-card h2,
+.address-overview-card > p,
+.address-overview-benefits,
+.address-overview-button,
+.address-overview-note {
+    position: relative;
+    z-index: 1;
+}
+
+.address-overview-card h2 {
+    max-width: 620px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(34px, 4vw, 46px);
+    font-weight: 500;
+    line-height: 1.15;
+    margin: 12px 0;
+    color: #44392c;
+}
+
+.address-overview-card > p:not(.profile-eyebrow):not(.address-overview-note) {
+    max-width: 620px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: #817565;
+}
+
+.address-overview-benefits {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 38px 0;
+}
+
+.address-overview-benefits > div {
+    min-height: 125px;
+    padding: 22px 20px;
+    background: rgba(255, 255, 255, 0.48);
+    border: 1px solid rgba(180, 159, 128, 0.35);
+}
+
+.address-overview-benefits span {
+    display: block;
+    margin-bottom: 13px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    color: #a18458;
+}
+
+.address-overview-benefits p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #6f6559;
+}
+
+.address-overview-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    min-height: 54px;
+    padding: 0 24px;
+    border: 1px solid #806744;
+    background: #806744;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.address-overview-button:hover {
+    background: transparent;
+    color: #806744;
+}
+
+.address-overview-button span {
+    font-size: 19px;
+}
+
+.address-overview-note {
+    margin: 20px 0 0;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #817565;
+}
+
+.address-overview-note strong {
+    color: #66533a;
+    font-weight: 600;
+}
+
+@media (max-width: 900px) {
+    .elan-address-overview {
+        padding: 30px 25px 50px;
+    }
+
+    .address-overview-card {
+        padding: 38px 30px;
+    }
+
+    .address-overview-benefits {
+        grid-template-columns: 1fr;
+    }
+
+    .address-overview-benefits > div {
+        min-height: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .elan-address-overview {
+        padding: 25px 16px 40px;
+    }
+
+    .address-overview-heading h1 {
+        font-size: 43px;
+    }
+
+    .address-overview-heading > p:last-child {
+        font-size: 13px;
+    }
+
+    .address-overview-card {
+        padding: 30px 20px;
+    }
+
+    .address-overview-card h2 {
+        font-size: 34px;
+    }
+
+    .address-overview-button {
+        width: 100%;
+        gap: 12px;
+        padding: 0 16px;
+        font-size: 9px;
+    }
+}
+
+
+/* =========================================
+   ELAN — PREMIUM SAVED ADDRESS BOOK
+========================================= */
+
+.address-book-list-section {
+    margin-top: 55px;
+    padding-top: 35px;
+    border-top: 1px solid rgba(160, 135, 100, 0.22);
+}
+
+.address-book-list-heading {
+    margin-bottom: 25px;
+}
+
+.address-book-list-heading h2 {
+    margin: 7px 0 0;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 500;
+    letter-spacing: -0.7px;
+    color: #24211e;
+}
+
+#profileSavedAddressesList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+#profileSavedAddressesList > p {
+    grid-column: 1 / -1;
+    padding: 25px;
+    background: #faf8f4;
+    border: 1px dashed #d8cbb8;
+    border-radius: 12px;
+    color: #777067;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+#profileSavedAddressesList .settings-address-card {
+    position: relative;
+    overflow: hidden;
+    padding: 27px 25px;
+    min-width: 0;
+    background: linear-gradient(145deg, #fffefa, #f8f5ef);
+    border: 1px solid #e9e1d5;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(45, 35, 22, 0.045);
+    transition: transform 0.3s ease, box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+#profileSavedAddressesList .settings-address-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #a88a5c, #dfc9a4, #a88a5c);
+}
+
+#profileSavedAddressesList .settings-address-card:hover {
+    transform: translateY(-5px);
+    border-color: #c9b18d;
+    box-shadow: 0 13px 30px rgba(45, 35, 22, 0.09);
+}
+
+#profileSavedAddressesList .settings-address-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+#profileSavedAddressesList .settings-address-card-heading h3 {
+    margin: 0;
+    color: #29251f;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+#profileSavedAddressesList .settings-default-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 30px;
+    background: #eee6d8;
+    color: #80643d;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+#profileSavedAddressesList .settings-address-card > p {
+    margin: 0;
+    padding-top: 17px;
+    border-top: 1px solid #ebe4d9;
+    color: #716b62;
+    font-size: 13px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+.address-book-management-note {
+    margin-top: 25px;
+    color: #82796d;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.address-book-management-note strong {
+    color: #92764e;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .address-book-list-section {
+        margin-top: 38px;
+        padding-top: 27px;
+    }
+
+    #profileSavedAddressesList {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    #profileSavedAddressesList .settings-address-card {
+        padding: 23px 20px;
+    }
+}
+
+
+
+/* =========================================
+   PASSWORD SETTINGS - IMPROVED ALIGNMENT
+========================================= */
+
+.password-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+}
+
+.password-label-row label {
+    margin: 0;
+}
+
+.forgot-password-link {
+    color: #786b5b;
+    font-size: 13px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.forgot-password-link:hover {
+    color: #40372d;
+    text-decoration: underline;
+}
+
+/* Password input wrapper */
+
+.password-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+#section-settings .profile-form-group .password-input-wrapper input,
+.password-input-wrapper input {
+    width: 100%;
+    padding-right: 48px;
+    box-sizing: border-box;
+}
+
+/* Eye button */
+
+#section-settings .settings-panel form button.password-toggle,
+.password-toggle {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 44px;
+    height: 100%;
+    min-height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    margin: 0;
+
+    background: transparent;
+    border: none;
+    color: #766b5d;
+
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+#section-settings .settings-panel form button.password-toggle:hover,
+.password-toggle:hover {
+    background: transparent;
+    border: none;
+    color: #40372d;
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid #786b5b;
+    outline-offset: -4px;
+}
+
+.password-toggle .eye-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    display: block;
+}
+
+.password-toggle .eye-slash {
+    display: block;
+}
+
+/* Mobile alignment */
+
+@media (max-width: 480px) {
+
+    .password-label-row {
+        gap: 8px;
+    }
+
+    .forgot-password-link {
+        font-size: 12px;
+    }
+
+}
+
+
+
+/* =========================================
+   MY COUPONS SECTION
+========================================= */
+
+.coupons-instruction-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    margin-bottom: 20px;
+    padding: 20px 24px;
+    background: #faf9f6;
+    border: 1px solid #e5ded1;
+    border-left: 3px solid #98794d;
+}
+
+.coupons-instruction-text {
+    max-width: 560px;
+}
+
+.coupons-instruction-text strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #40382f;
+    font-size: 12px;
+    letter-spacing: 0.4px;
+}
+
+.coupons-instruction-text p {
+    margin: 0;
+    color: #716657;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.coupons-checkout-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 20px;
+    background: #514638;
+    border: 1px solid #514638;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.coupons-checkout-link:hover {
+    background: #826b49;
+    border-color: #826b49;
+}
+
+.coupon-copy-message {
+    min-height: 18px;
+    margin: 0 0 14px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.customer-coupons-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 18px;
+}
+
+.coupons-empty-state {
+    grid-column: 1 / -1;
+    padding: 28px;
+    background: #fff;
+    border: 1px solid #e5ded1;
+    color: #81786d;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.coupon-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #e5ded1;
+}
+
+.coupon-card--used,
+.coupon-card--expired {
+    opacity: 0.72;
+    background: #faf9f6;
+}
+
+.coupon-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.coupon-purpose-badge {
+    color: #8a6c42;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+}
+
+.coupon-status-badge {
+    padding: 3px 8px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    border: 1px solid #e5ded1;
+}
+
+.coupon-status-badge--active {
+    background: #eff5ed;
+    border-color: #c8dbc2;
+    color: #4a6b41;
+}
+
+.coupon-status-badge--used {
+    background: #f2eee7;
+    border-color: #d8cfc1;
+    color: #716657;
+}
+
+.coupon-status-badge--expired {
+    background: #fbefed;
+    border-color: #e3c2be;
+    color: #9b4545;
+}
+
+.coupon-discount-value {
+    margin: 4px 0 0;
+    color: #40382f;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.coupon-description {
+    margin: 0;
+    color: #716657;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.coupon-meta {
+    margin: 0;
+    color: #8c8479;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.coupon-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px dashed #d5cbbb;
+}
+
+.coupon-code-box {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 12px;
+    background: #faf9f6;
+    border: 1px solid #d5cbbb;
+    color: #40382f;
+    font-family: monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.coupon-redeem-button {
+    min-height: 36px;
+    padding: 0 14px;
+    background: #514638;
+    border: 1px solid #514638;
+    color: #fff;
+    font-family: inherit;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.1px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.coupon-redeem-button:hover:not(:disabled) {
+    background: #826b49;
+    border-color: #826b49;
+}
+
+.coupon-redeem-button:disabled {
+    background: #e5ded1;
+    border-color: #d5cbbb;
+    color: #8c8479;
+    cursor: not-allowed;
+}
