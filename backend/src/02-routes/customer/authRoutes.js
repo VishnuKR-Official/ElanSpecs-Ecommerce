@@ -2,54 +2,117 @@
 const express = require('express');
 const router = express.Router();
 
-const signupController = require('../../05-controllers/customer/signupController');
+// Consolidated customer authentication controller
+const authController = require('../../05-controllers/customer/authController');
+
+// Validators
 const signupValidator = require('../../04-validators/customer/signupValidator');
-
-const loginController = require('../../05-controllers/customer/loginController');
 const loginValidator = require('../../04-validators/customer/loginValidator');
-
-const validateRequest = require('../../03-middlewares/validateRequest');
-
-const verifyOtpController = require('../../05-controllers/customer/verifyOtpController');
 const verifyOtpValidator = require('../../04-validators/customer/verifyOtpValidator');
-
-const forgotPasswordController = require('../../05-controllers/customer/forgotPasswordController');
-const verifyPasswordResetOtpController = require('../../05-controllers/customer/verifyPasswordResetOtpController');
-const resetPasswordController = require('../../05-controllers/customer/resetPasswordController');
-
+const resendOtpValidator = require('../../04-validators/customer/resendOtpValidator');
 const forgotPasswordValidator = require('../../04-validators/customer/forgotPasswordValidator');
 const verifyPasswordResetOtpValidator = require('../../04-validators/customer/verifyPasswordResetOtpValidator');
 const resetPasswordValidator = require('../../04-validators/customer/resetPasswordValidator');
+const setupPasswordValidator = require('../../04-validators/customer/setupPasswordValidator');
+
+// Middlewares
+const validateRequest = require('../../03-middlewares/validateRequest');
+const authMiddleware = require('../../03-middlewares/authMiddleware');
+
+// Other controllers
+const presenceController = require('../../05-controllers/customer/presenceController');
 
 
-// Customer signup
+// CUSTOMER SIGNUP
 router.post(
     '/signup',
     signupValidator,
     validateRequest,
-    signupController
+    authController.signup
 );
 
-// Customer login
+// CUSTOMER LOGIN
 router.post(
     '/login',
     loginValidator,
     validateRequest,
-    loginController
+    authController.login
 );
 
-// Customer email verification
+// CUSTOMER GOOGLE AUTHENTICATION
+router.post(
+    '/google',
+    authController.googleAuth
+);
+
+// LINK GOOGLE ACCOUNT
+router.post(
+    '/google/link',
+    authMiddleware,
+    authController.linkGoogleAccount
+);
+
+// CUSTOMER EMAIL VERIFICATION
 router.post(
     '/verify-otp',
     verifyOtpValidator,
     validateRequest,
-    verifyOtpController
+    authController.verifyOtp
 );
 
-router.post('/forgot-password', forgotPasswordValidator, validateRequest, forgotPasswordController);
+// RESEND EMAIL VERIFICATION OTP
+router.post(
+    '/resend-otp',
+    resendOtpValidator,
+    validateRequest,
+    authController.resendOtp
+);
 
-router.post('/verify-reset-otp', verifyPasswordResetOtpValidator, validateRequest, verifyPasswordResetOtpController);
+// FORGOT PASSWORD
+router.post(
+    '/forgot-password',
+    forgotPasswordValidator,
+    validateRequest,
+    authController.forgotPassword
+);
 
-router.post('/reset-password', resetPasswordValidator, validateRequest, resetPasswordController);
+// VERIFY PASSWORD RESET OTP
+router.post(
+    '/verify-reset-otp',
+    verifyPasswordResetOtpValidator,
+    validateRequest,
+    authController.verifyPasswordResetOtp
+);
+
+// RESET PASSWORD
+router.post(
+    '/reset-password',
+    resetPasswordValidator,
+    validateRequest,
+    authController.resetPassword
+);
+
+// SET UP PASSWORD FOR ADMIN-CREATED CUSTOMER ACCOUNT
+router.post(
+    '/setup-password',
+    setupPasswordValidator,
+    validateRequest,
+    authController.setupPassword
+); 
+
+// CUSTOMER LOGOUT
+router.post(
+    '/logout',
+    authMiddleware,
+    authController.logout
+);
+
+// CUSTOMER PRESENCE
+router.post(
+    '/presence',
+    authMiddleware,
+    presenceController
+);
+
 
 module.exports = router;

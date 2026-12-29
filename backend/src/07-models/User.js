@@ -115,6 +115,59 @@ const passwordResetOtpSchema = new mongoose.Schema({
     }
 }, { _id: false });
 
+// Admin-created customer account setup
+const accountSetupSchema = new mongoose.Schema({
+    isRequired: {
+        type: Boolean,
+        default: false
+    },
+    tokenHash: {
+        type: String,
+        default: null
+    },
+    tokenExpiresAt: {
+        type: Date,
+        default: null
+    },
+    emailVerifiedAt: {
+        type: Date,
+        default: null
+    }
+}, { _id: false });
+
+const emailChangeOtpSchema = new mongoose.Schema({
+    newEmail: {
+        type: String,
+        default: null,
+        lowercase: true,
+        trim: true
+    },
+    codeHash: {
+        type: String,
+        default: null
+    },
+    expiresAt: {
+        type: Date,
+        default: null
+    },
+    resendAvailableAt: {
+        type: Date,
+        default: null
+    },
+    resendCount: {
+        type: Number,
+        default: 0
+    },
+    failedAttempts: {
+        type: Number,
+        default: 0
+    },
+    lockedUntil: {
+        type: Date,
+        default: null
+    }
+}, { _id: false });
+
 // Main User schema
 const userSchema = new mongoose.Schema({
     firstName: {
@@ -124,7 +177,7 @@ const userSchema = new mongoose.Schema({
     },
     lastName: {
         type: String,
-        required: true,
+        default: '',
         trim: true
     },
     email: {
@@ -149,6 +202,10 @@ const userSchema = new mongoose.Schema({
         type: String,
         default: null
     },
+    profileImagePublicId: {
+        type: String,
+        default: null
+    },
     googleId: {
         type: String,
         unique: true,
@@ -159,9 +216,33 @@ const userSchema = new mongoose.Schema({
         enum: ['ACTIVE', 'BLOCKED', 'PENDING_VERIFICATION'],
         default: 'PENDING_VERIFICATION'
     },
+    lastLoginAt: {
+        type: Date,
+        default: null
+    },
+    lastLogoutAt: {
+        type: Date,
+        default: null
+    },
+    lastSeenAt: {
+        type: Date,
+        default: null
+    },
+    tokenVersion: {
+        type: Number,
+        default: 0
+    },
     patronTier: {
         type: String,
         default: 'Standard Customer'
+    },
+    defaultFrameFit: {
+        type: String,
+        default: ''
+    },
+    defaultCaliber: {
+        type: String,
+        default: ''
     },
     referralCode: {
         type: String,
@@ -174,20 +255,28 @@ const userSchema = new mongoose.Schema({
         default: null
     },
     referralRewardsIssuedAt: {
-    type: Date,
-    default: null
-},
-   addresses: [addressSchema],
+        type: Date,
+        default: null
+    },
+    addresses: [addressSchema],
 
-otp: {
-    type: otpSchema,
-    default: () => ({})
-},
+    otp: {
+        type: otpSchema,
+        default: () => ({})
+    },
 
-passwordResetOtp: {
-    type: passwordResetOtpSchema,
-    default: () => ({})
-}
+    passwordResetOtp: {
+        type: passwordResetOtpSchema,
+        default: () => ({})
+    },
+    accountSetup: {
+        type: accountSetupSchema,
+        default: () => ({})
+    },
+    emailChangeOtp: {
+        type: emailChangeOtpSchema,
+        default: () => ({})
+    },
 
 }, { timestamps: true });
 
