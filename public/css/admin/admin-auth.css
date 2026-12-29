@@ -1,0 +1,367 @@
+/* =========================================
+   ÉLAN SPECS — ADMIN AUTHENTICATION
+========================================= */
+
+:root {
+    --rose: #a77c7c;
+    --rose-dark: #805b5b;
+    --beige: #f5f0e9;
+    --cream: #fbf9f5;
+    --text: #393331;
+    --muted: #8b817c;
+    --border: #ded5cd;
+}
+
+/* Reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--beige);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+/* Header */
+
+.admin-header {
+    width: 100%;
+    padding: 30px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.return-link {
+    color: var(--muted);
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    transition: color 0.3s ease;
+}
+
+.return-link:hover {
+    color: var(--rose-dark);
+}
+
+.brand-name {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: 5px;
+}
+
+/* Login Section */
+
+.login-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px 80px;
+}
+
+.login-content {
+    width: 100%;
+    max-width: 460px;
+    padding: 55px 48px;
+    background: var(--cream);
+    border: 1px solid rgba(167, 124, 124, 0.2);
+    box-shadow: 0 15px 45px rgba(65, 45, 40, 0.06);
+}
+
+.eyebrow {
+    margin-bottom: 18px;
+    color: var(--rose);
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+.login-content h1 {
+    margin-bottom: 12px;
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+.login-subtitle {
+    margin-bottom: 38px;
+    color: var(--muted);
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* Form */
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 13px;
+    border: 1px solid var(--border);
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus {
+    border-color: var(--rose);
+}
+
+.form-group input::placeholder {
+    color: #aaa09a;
+}
+
+/* Forgot Password */
+
+.form-options {
+    display: flex;
+    justify-content: flex-end;
+    margin: 4px 0 28px;
+}
+
+.forgot-link {
+    color: var(--rose-dark);
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    text-decoration: none;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+}
+
+/* Login Button */
+
+.login-button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    background: var(--rose);
+    color: white;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    transition: background 0.3s ease;
+}
+
+.login-button:hover {
+    background: var(--rose-dark);
+}
+
+/* Error Message */
+
+.error-message {
+    margin-bottom: 22px;
+    padding: 12px;
+    border: 1px solid #d9aaaa;
+    background: #fbefed;
+    color: #9b4545;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Footer */
+
+.admin-footer {
+    padding: 25px 15px;
+    color: var(--muted);
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.8px;
+    line-height: 2;
+}
+
+/* Responsive */
+
+@media (max-width: 576px) {
+
+    .admin-header {
+        padding: 22px 5%;
+    }
+
+    .brand-name {
+        font-size: 17px;
+        letter-spacing: 3px;
+    }
+
+    .return-link {
+        font-size: 11px;
+    }
+
+    .login-content {
+        padding: 42px 25px;
+    }
+
+    .login-content h1 {
+        font-size: 25px;
+    }
+
+    .login-subtitle {
+        font-size: 9px;
+    }
+}
+
+/* Password visibility toggle */
+
+.password-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.password-input-wrapper input {
+    width: 100%;
+    padding-right: 75px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 14px;
+    border: none;
+    background: transparent;
+    color: #98736f;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 8px;
+    transition: color 0.2s ease;
+}
+
+.password-toggle:hover {
+    color: #5e4140;
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid #98736f;
+    outline-offset: 2px;
+}
+
+/* Success message */
+
+.success-message {
+    color: #287a45;
+    background-color: #eaf6ed;
+    border: 1px solid #b9dfc2;
+    padding: 12px 16px;
+    border-radius: 5px;
+    margin: 16px 0;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Admin Login Cooldown */
+
+#login-cooldown {
+    margin: 0 0 22px;
+    padding: 14px;
+    border: 1px solid #d9aaaa;
+    background: #fbefed;
+    color: #9b4545;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.login-button:disabled {
+    background: #b9a5a2;
+    color: #f8f4f1;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+.login-button:disabled:hover {
+    background: #b9a5a2;
+}
+
+/* Admin OTP Expiry & Resend */
+
+.otp-expiry-countdown {
+    margin: 18px 0 0;
+    color: var(--muted);
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.otp-resend-section {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border, #e5ded1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.otp-resend-section form {
+    margin: 0;
+}
+
+.resend-otp-button {
+    padding: 8px 18px;
+    border: 1px solid #98736f;
+    background: transparent;
+    color: #5e4140;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.resend-otp-button:hover:not(:disabled) {
+    background: #5e4140;
+    color: #fff;
+}
+
+.resend-otp-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.resend-countdown {
+    margin: 0;
+    color: var(--muted);
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.4;
+    text-align: center;
+}

@@ -1,0 +1,96 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #f5f0e9;
+    color: #393331;
+}
+
+.access-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.access-modal {
+    width: 100%;
+    max-width: 460px;
+    padding: 45px 35px;
+    text-align: center;
+    background: #fbf9f5;
+    border: 1px solid #ded5cd;
+    box-shadow: 0 15px 45px rgba(57, 51, 49, 0.10);
+}
+
+.access-icon {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #a77c7c;
+    border-radius: 50%;
+    color: #805b5b;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.access-label {
+    margin-bottom: 14px;
+    color: #a77c7c;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.access-modal h1 {
+    margin-bottom: 15px;
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.access-modal > p:not(.access-label):not(.access-footer) {
+    color: #716965;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.access-button {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 14px 25px;
+    background: #a77c7c;
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    transition: background 0.2s ease;
+}
+
+.access-button:hover {
+    background: #805b5b;
+}
+
+.access-footer {
+    margin-top: 28px;
+    color: #8b817c;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+    .access-modal {
+        padding: 35px 22px;
+    }
+
+    .access-modal h1 {
+        font-size: 22px;
+    }
+}

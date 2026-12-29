@@ -1,0 +1,300 @@
+/* =====================================
+   ADMIN PROFILE PAGE
+===================================== */
+
+.profile-content {
+    width: 100%;
+    padding: 10px 0 40px;
+}
+
+.profile-intro {
+    margin-bottom: 28px;
+}
+
+.profile-intro h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary, #252525);
+}
+
+.profile-intro p {
+    margin: 0;
+    color: var(--text-muted, #888);
+    font-size: 13px;
+}
+
+/* =====================================
+   PROFILE INFORMATION CARD
+===================================== */
+
+.profile-card {
+    width: 100%;
+    padding: 26px;
+    background: #fff;
+    border: 1px solid var(--border, #e8e8e8);
+    border-radius: 12px;
+}
+
+.profile-card-header {
+    margin-bottom: 24px;
+}
+
+.profile-card-header h3 {
+    margin: 0 0 7px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary, #252525);
+}
+
+.profile-card-header p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-muted, #888);
+}
+
+.profile-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.profile-field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #444;
+}
+
+.profile-field input {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #dedede;
+    border-radius: 8px;
+    outline: none;
+    font: inherit;
+    font-size: 13px;
+    color: #333;
+    background: #fff;
+}
+
+.profile-field input:focus {
+    border-color: #2996e9;
+    box-shadow: 0 0 0 3px rgba(41, 150, 233, 0.1);
+}
+
+.profile-field input[readonly] {
+    background: #f6f6f6;
+    color: #888;
+    cursor: not-allowed;
+}
+
+.profile-field small {
+    font-size: 11px;
+    color: #888;
+}
+
+.profile-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.profile-save-button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #2996e9;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.profile-save-button:hover {
+    background: #197fc9;
+}
+
+#profileMessage {
+    font-size: 12px;
+}
+
+@media (max-width: 650px) {
+    .profile-card {
+        padding: 18px;
+    }
+
+    .profile-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   SECURITY SETTINGS
+===================================== */
+
+.security-card {
+    margin-top: 24px;
+}
+
+.profile-field select {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #dedede;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    color: #333;
+    background: #fff;
+    cursor: pointer;
+}
+
+.profile-field select:focus {
+    border-color: #2996e9;
+    box-shadow: 0 0 0 3px rgba(41, 150, 233, 0.1);
+}
+
+/* ADMIN PROFILE PAGE — SIDEBAR IDENTITY */
+
+/* ADMIN PROFILE PAGE — SIDEBAR IDENTITY */
+
+.admin-sidebar .sidebar-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.admin-sidebar .admin-identity {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 8px;
+}
+
+.admin-sidebar .admin-identity-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    min-width: 0;
+    flex: 1;
+}
+
+.admin-sidebar .admin-avatar {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+}
+
+
+/* =====================================
+   ADMIN PROFILE PHOTO
+===================================== */
+
+.profile-photo-card {
+    margin-bottom: 24px;
+}
+
+.profile-photo-layout {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 10px 0;
+}
+
+.profile-photo-preview {
+    width: 110px;
+    height: 110px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #e8f1fa;
+    color: #2996e9;
+    font-size: 36px;
+    font-weight: 600;
+}
+
+.profile-photo-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-photo-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile-photo-controls small {
+    width: 100%;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+#uploadProfilePhoto:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#photoMessage {
+    width: 100%;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .profile-photo-layout {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* PASSWORD VISIBILITY TOGGLE */
+
+.password-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-input-wrapper input {
+    width: 100%;
+    padding-right: 45px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 5px;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.password-toggle:hover {
+    opacity: 0.7;
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid #2996e9;
+    border-radius: 4px;
+}
