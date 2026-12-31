@@ -274,7 +274,7 @@ body {
   inset: 5px auto auto 0;
   width: 18px;
   height: 23px;
-  background-image: url("/assets/images/customer/cart-bag-icon.svg");
+  background-image: url("https://res.cloudinary.com/dnyd9hgra/image/upload/v1798607415/elan/assets/images/customer/cart-bag-icon.svg");
   background-size: 100% 100%;
   overflow: visible;
 }
@@ -539,7 +539,7 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
-  background-image: url("/assets/images/customer/optical-frames.png");
+  background-image: url("https://res.cloudinary.com/dnyd9hgra/image/upload/v1798607425/elan/assets/images/customer/optical-frames.png");
   background-size: cover;
   background-position: 50% 50%;
 }
@@ -633,19 +633,19 @@ body {
 }
 
 .home-page .designer-sunglasses {
-  background-image: url("/assets/images/customer/sunglasses.png");
+  background-image: url("https://res.cloudinary.com/dnyd9hgra/image/upload/v1798607430/elan/assets/images/customer/sunglasses.png");
 }
 
 .home-page .blue-light {
-  background-image: url("/assets/images/customer/blue-light.png");
+  background-image: url("https://res.cloudinary.com/dnyd9hgra/image/upload/v1798607414/elan/assets/images/customer/blue-light.png");
 }
 
 .home-page .titanium-ultralight {
-  background-image: url("/assets/images/customer/titanium-frames.png");
+  background-image: url("https://res.cloudinary.com/dnyd9hgra/image/upload/v1798607431/elan/assets/images/customer/titanium-frames.png");
 }
 
 .home-page .bespoke-reading-and {
-  background-image: url("/assets/images/customer/reading-frames.png");
+  background-image: url("https://res.cloudinary.com/dnyd9hgra/image/upload/v1798607426/elan/assets/images/customer/reading-frames.png");
 }
 
 .home-page .gradient-2 {
@@ -824,15 +824,15 @@ body {
 }
 
 .home-page .aurelia {
-  background-image: url("/assets/images/customer/aurelia.png");
+  background-image: url("https://res.cloudinary.com/dnyd9hgra/image/upload/v1798607413/elan/assets/images/customer/aurelia.png");
 }
 
 .home-page .lucien-gold-aviator {
-  background-image: url("/assets/images/customer/lucien.png");
+  background-image: url("https://res.cloudinary.com/dnyd9hgra/image/upload/v1798607422/elan/assets/images/customer/lucien.png");
 }
 
 .home-page .vesper-sculpted {
-  background-image: url("/assets/images/customer/vesper.png");
+  background-image: url("https://res.cloudinary.com/dnyd9hgra/image/upload/v1798607432/elan/assets/images/customer/vesper.png");
 }
 
 .home-page .container-7 {
@@ -904,7 +904,7 @@ body {
   width: 100%;
   height: 100%;
   min-height: 350px;
-  background-image: url("/assets/images/customer/craftsmanship.png");
+  background-image: url("https://res.cloudinary.com/dnyd9hgra/image/upload/v1798607417/elan/assets/images/customer/craftsmanship.png");
   background-size: cover;
   background-position: 50% 50%;
 }
