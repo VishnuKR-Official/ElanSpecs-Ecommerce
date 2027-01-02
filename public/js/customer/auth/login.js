@@ -90,14 +90,34 @@ document.addEventListener("DOMContentLoaded", () => {
         container.appendChild(supportParagraph);
     }
 
-    // Display blocked/deleted account messages with support access.
+    function showReactivateOption(container, message, onConfirm) {
+        container.textContent = message;
+        container.className = "form-message error";
+
+        const wrapper = document.createElement("p");
+        const reactivateBtn = document.createElement("button");
+        reactivateBtn.type = "button";
+        reactivateBtn.className = "reactivate-account-button";
+        reactivateBtn.textContent = "REACTIVATE MY ACCOUNT";
+        reactivateBtn.addEventListener("click", async () => {
+            reactivateBtn.disabled = true;
+            reactivateBtn.textContent = "REACTIVATING...";
+            await onConfirm();
+        });
+
+        wrapper.appendChild(reactivateBtn);
+        container.appendChild(wrapper);
+        addSupportLink(container);
+    }
+
+    // Display blocked/deactivated account messages with support access.
     function showAccountRestriction(container, message, code) {
         container.textContent = message;
         container.className = "form-message error";
 
         if (
             code === "ACCOUNT_BLOCKED" ||
-            code === "ACCOUNT_DELETED"
+            code === "ACCOUNT_DEACTIVATED"
         ) {
             addSupportLink(container);
         }
@@ -204,10 +224,39 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     verifyAccountButton.hidden = false;
 
-                } else if (
-                    result.code === "ACCOUNT_BLOCKED" ||
-                    result.code === "ACCOUNT_DELETED"
-                ) {
+                } else if (result.code === "ACCOUNT_DEACTIVATED") {
+                    showReactivateOption(
+                        loginMessage,
+                        result.message,
+                        async () => {
+                            const retryResponse = await fetch("/api/v1/auth/login", {
+                                method: "POST",
+                                headers: {
+                                    "Content-Type": "application/json"
+                                },
+                                body: JSON.stringify({
+                                    email,
+                                    password,
+                                    reactivate: true
+                                })
+                            });
+
+                            const retryResult = await retryResponse.json().catch(() => null);
+
+                            if (!retryResponse.ok || !retryResult?.success || !retryResult.data?.token) {
+                                showMessage(
+                                    retryResult?.message || "Unable to reactivate your account. Please try again.",
+                                    "error"
+                                );
+                                return;
+                            }
+
+                            localStorage.setItem("elanCustomerToken", retryResult.data.token);
+                            sessionStorage.setItem("elanShowWelcomeOnce", "true");
+                            window.location.href = "/";
+                        }
+                    );
+                } else if (result.code === "ACCOUNT_BLOCKED") {
                     showAccountRestriction(
                         loginMessage,
                         result.message,
@@ -340,10 +389,40 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 if (!serverResponse.ok || !result.success) {
 
-                    if (
-                        result.code === "ACCOUNT_BLOCKED" ||
-                        result.code === "ACCOUNT_DELETED"
-                    ) {
+                    if (result.code === "ACCOUNT_DEACTIVATED") {
+                        showReactivateOption(
+                            googleAuthMessage,
+                            result.message,
+                            async () => {
+                                const retryResponse = await fetch(
+                                    "/api/v1/auth/google",
+                                    {
+                                        method: "POST",
+                                        headers: {
+                                            "Content-Type": "application/json"
+                                        },
+                                        body: JSON.stringify({
+                                            credential: response.credential,
+                                            reactivate: true
+                                        })
+                                    }
+                                );
+
+                                const retryResult = await retryResponse.json().catch(() => null);
+
+                                if (!retryResponse.ok || !retryResult?.success || !retryResult.data?.token) {
+                                    googleAuthMessage.textContent =
+                                        retryResult?.message || "Unable to reactivate your account. Please try again.";
+                                    googleAuthMessage.className = "form-message error";
+                                    return;
+                                }
+
+                                localStorage.setItem("elanCustomerToken", retryResult.data.token);
+                                sessionStorage.setItem("elanShowWelcomeOnce", "true");
+                                window.location.href = "/";
+                            }
+                        );
+                    } else if (result.code === "ACCOUNT_BLOCKED") {
                         showAccountRestriction(
                             googleAuthMessage,
                             result.message,

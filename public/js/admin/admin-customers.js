@@ -32,21 +32,15 @@ document.addEventListener('DOMContentLoaded', () => {
             button: 'Unblock customer',
             status: 'ACTIVE',
             url: id => `/admin/customers/${encodeURIComponent(id)}/status`
-        },
-        delete: {
-            title: 'Permanently delete customer?',
-            message: name => `This will permanently delete ${name}'s account. This action cannot be undone.`,
-            button: 'Delete permanently',
-            url: id => `/admin/customers/${encodeURIComponent(id)}/delete`
         }
     };
 
-    function openModal(action, id, name) {
+    function openModal(action, id, name, selectElement = null) {
         const config = actionConfig[action];
 
         if (!config) return;
 
-        pendingAction = { action, id, name, config };
+        pendingAction = { action, id, name, config, selectElement };
 
         modalTitle.textContent = config.title;
         modalMessage.textContent = config.message(name);
@@ -58,6 +52,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function closeModal() {
+        if (pendingAction?.selectElement) {
+            pendingAction.selectElement.value = pendingAction.selectElement.dataset.currentStatus;
+        }
         modal.hidden = true;
         pendingAction = null;
     }
@@ -75,6 +72,20 @@ document.addEventListener('DOMContentLoaded', () => {
         const { action, id, name } = actionButton.dataset;
 
         openModal(action, id, name);
+    });
+
+    document.addEventListener('change', event => {
+        const select = event.target.closest('select[data-status-select]');
+
+        if (!select) return;
+
+        const { id, name, currentStatus } = select.dataset;
+        const selectedStatus = select.value;
+
+        if (selectedStatus === currentStatus) return;
+
+        const action = selectedStatus === 'BLOCKED' ? 'block' : 'unblock';
+        openModal(action, id, name, select);
     });
 
     cancelButton.addEventListener('click', closeModal);
@@ -105,14 +116,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 method: 'POST',
                 credentials: 'same-origin',
                 headers: {
-                    'Accept': 'application/json'
-                }
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ status: config.status })
             };
-
-            if (action !== 'delete') {
-                options.headers['Content-Type'] = 'application/json';
-                options.body = JSON.stringify({ status: config.status });
-            }
 
             const response = await fetch(config.url(id), options);
             const result = await response.json().catch(() => null);
@@ -123,6 +131,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 );
             }
 
+            if (pendingAction?.selectElement) {
+                pendingAction.selectElement.dataset.currentStatus = config.status;
+                pendingAction.selectElement.value = config.status;
+            }
             closeModal();
             showFeedback(result.message || 'Action completed successfully.');
 

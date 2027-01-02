@@ -1,9 +1,9 @@
 require('dotenv').config();
 
 const readline = require('readline');
-const connectDB = require('./src/01-config/database');
-const Admin = require('./src/07-models/Admin');
-const { hashPassword } = require('./src/09-utils/password');
+const connectDB = require('./src/config/database');
+const Admin = require('./src/models/Admin');
+const { hashPassword } = require('./src/utils/password');
 
 const rl = readline.createInterface({
     input: process.stdin,
@@ -78,7 +78,7 @@ const createAdmin = async () => {
         const confirmPassword = await askHidden('Confirm password: ');
 
         if (password.length < 8 || password.length > 128) {
-            throw new Error('Password must contain 8–128 characters.');
+            throw new Error('Password must contain 8â€“128 characters.');
         }
 
         if (password !== confirmPassword) {

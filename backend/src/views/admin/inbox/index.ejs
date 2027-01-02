@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ÉLAN SPECS | Admin Inbox</title>
+
+    <link rel="stylesheet" href="/css/admin/admin-dashboard.css">
+    <link rel="stylesheet" href="/css/admin/admin-inbox.css">
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+
+            <div class="sidebar-brand">
+                <a href="/admin/dashboard">ÉLAN</a>
+                <span>S P E C S</span>
+                <small>CENTRAL · OPS · CONSOLE</small>
+            </div>
+
+            <nav class="sidebar-navigation">
+
+                <p class="nav-heading">MAIN MENU</p>
+
+                <a href="/admin/dashboard" class="nav-link">
+                    <span>⌂</span> Dashboard
+                </a>
+
+                <a href="/admin/orders" class="nav-link">
+                    <span>♙</span> Order Management
+                </a>
+
+                <a href="/admin/customers" class="nav-link">
+                    <span>♧</span> Customers
+                </a>
+
+                <a href="/admin/coupons" class="nav-link">
+                    <span>♧</span> Coupons & Offers
+                </a>
+
+                <a href="/admin/categories" class="nav-link">
+                    <span>☷</span> Categories
+                </a>
+
+                <a href="/admin/sales" class="nav-link">
+                    <span>▥</span> Sales Report
+                </a>
+
+                <p class="nav-heading">PRODUCT</p>
+
+                <a href="/admin/products/new" class="nav-link">
+                    <span>⊕</span> Add Products
+                </a>
+
+                <a href="/admin/products" class="nav-link">
+                    <span>☰</span> Product List
+                </a>
+
+                <p class="nav-heading">ADMIN</p>
+
+                <a href="/admin/profile" class="nav-link">
+                    <span>⚝</span> Admin Profile
+                </a>
+
+                <a href="/admin/inbox" class="nav-link active">
+                    <span>✉</span> Inbox
+                    <% if (typeof unreadInboxCount !== 'undefined' && unreadInboxCount > 0) { %>
+                        <span class="nav-badge"><%= unreadInboxCount %></span>
+                    <% } %>
+                </a>
+
+                <form action="/admin/auth/logout" method="POST" class="sidebar-nav-logout-form">
+                    <button type="submit" class="nav-link sidebar-nav-logout">
+                        <span>↪</span> Sign Out
+                    </button>
+                </form>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="/admin/profile" class="admin-identity">
+                    <div class="admin-avatar">
+                        <% if (admin.profileImage) { %>
+                            <img src="<%= admin.profileImage %>" alt="Admin profile">
+                        <% } else { %>
+                            <span><%= admin.name.charAt(0).toUpperCase() %></span>
+                        <% } %>
+                    </div>
+
+                    <div class="admin-identity-details">
+                        <strong><%= admin.name %></strong>
+                        <small><%= admin.role %></small>
+                        <small><%= admin.email %></small>
+                    </div>
+                </a>
+
+                <a href="/" class="boutique-link">
+                    Visit Online Boutique ↗
+                </a>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="admin-main">
+
+            <header class="inbox-header">
+                <div>
+                    <p class="inbox-eyebrow">CUSTOMER SUPPORT</p>
+                    <h1>Admin Inbox</h1>
+                    <p class="inbox-subtitle">Review support inquiries, reply to threads, or send a direct notification to any customer.</p>
+                </div>
+
+                <button type="button" id="toggle-compose-btn" class="inbox-btn inbox-btn-primary">
+                    + Message Customer
+                </button>
+            </header>
+
+            <!-- COMPOSE MESSAGE TO ANY CUSTOMER -->
+            <section id="compose-panel" class="inbox-panel inbox-compose-panel" hidden>
+                <h2>Send Message to Customer</h2>
+                <p class="inbox-subtitle">The customer will receive this message as an in-app notification.</p>
+
+                <form id="compose-message-form" class="inbox-compose-form">
+                    <div class="inbox-compose-row">
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="Customer email address"
+                            aria-label="Customer email address"
+                            required
+                        >
+
+                        <select name="priority" aria-label="Priority level">
+                            <option value="NORMAL" selected>Normal Priority</option>
+                            <option value="HIGH">High Priority</option>
+                            <option value="URGENT">Urgent Priority</option>
+                        </select>
+                    </div>
+
+                    <input
+                        type="text"
+                        name="subject"
+                        placeholder="Subject / notification title"
+                        aria-label="Subject"
+                        maxlength="120"
+                        required
+                    >
+
+                    <textarea
+                        name="message"
+                        rows="3"
+                        placeholder="Write your message to the customer..."
+                        aria-label="Message"
+                        maxlength="2000"
+                        required
+                    ></textarea>
+
+                    <div class="inbox-compose-actions">
+                        <button type="button" id="cancel-compose-btn" class="inbox-btn inbox-btn-secondary">Cancel</button>
+                        <button type="submit" id="send-compose-btn" class="inbox-btn inbox-btn-primary">Send Notification</button>
+                    </div>
+
+                    <p id="compose-feedback" class="inbox-feedback" role="status" aria-live="polite" hidden></p>
+                </form>
+            </section>
+
+            <!-- OVERVIEW STATS -->
+            <section class="inbox-stats">
+                <article class="inbox-stat-card">
+                    <span>Total Messages</span>
+                    <strong><%= overview.total.toLocaleString('en-IN') %></strong>
+                    <small>All support threads</small>
+                </article>
+
+                <article class="inbox-stat-card">
+                    <span>Unread</span>
+                    <strong><%= overview.unread.toLocaleString('en-IN') %></strong>
+                    <small>Incoming unread messages</small>
+                </article>
+
+                <article class="inbox-stat-card">
+                    <span>Open</span>
+                    <strong><%= overview.open.toLocaleString('en-IN') %></strong>
+                    <small>Awaiting review</small>
+                </article>
+
+                <article class="inbox-stat-card">
+                    <span>Pending</span>
+                    <strong><%= overview.pending.toLocaleString('en-IN') %></strong>
+                    <small>Pending verification</small>
+                </article>
+
+                <article class="inbox-stat-card">
+                    <span>Resolved</span>
+                    <strong><%= overview.resolved.toLocaleString('en-IN') %></strong>
+                    <small>Completed inquiries</small>
+                </article>
+
+                <article class="inbox-stat-card">
+                    <span>Closed</span>
+                    <strong><%= overview.closed.toLocaleString('en-IN') %></strong>
+                    <small>Closed tickets</small>
+                </article>
+            </section>
+
+            <!-- FILTERS -->
+            <section class="inbox-panel">
+                <form method="GET" action="/admin/inbox" class="inbox-filters">
+                    <input
+                        type="search"
+                        name="search"
+                        value="<%= filters.search %>"
+                        placeholder="Search by name, email, or message..."
+                        aria-label="Search inbox messages"
+                    >
+
+                    <select name="status" aria-label="Filter by status">
+                        <option value="">All statuses</option>
+                        <option value="OPEN" <%= filters.status === 'OPEN' ? 'selected' : '' %>>Open</option>
+                        <option value="PENDING_VERIFICATION" <%= filters.status === 'PENDING_VERIFICATION' ? 'selected' : '' %>>Pending Verification</option>
+                        <option value="RESOLVED" <%= filters.status === 'RESOLVED' ? 'selected' : '' %>>Resolved</option>
+                        <option value="CLOSED" <%= filters.status === 'CLOSED' ? 'selected' : '' %>>Closed</option>
+                    </select>
+
+                    <select name="reason" aria-label="Filter by reason">
+                        <option value="">All reasons</option>
+                        <% Object.entries(reasonLabels).forEach(([key, label]) => { %>
+                            <option value="<%= key %>" <%= filters.reason === key ? 'selected' : '' %>>
+                                <%= label %>
+                            </option>
+                        <% }) %>
+                    </select>
+
+                    <button type="submit" class="inbox-btn inbox-btn-primary">Apply Filters</button>
+                    <a href="/admin/inbox" class="inbox-btn inbox-btn-secondary">Reset</a>
+                </form>
+
+                <p id="inbox-feedback" class="inbox-feedback" role="status" aria-live="polite" hidden></p>
+
+                <!-- MESSAGE LIST -->
+                <div class="inbox-list">
+                    <% if (threads.length > 0) { %>
+                        <% threads.forEach((thread) => { %>
+                            <% const isUnread = thread.isReadByAdmin !== true; %>
+                            <article class="inbox-thread-card <%= isUnread ? 'is-unread' : '' %>" data-thread-id="<%= thread._id %>">
+                                <div class="inbox-thread-top">
+                                    <div class="inbox-thread-meta">
+                                        <strong><%= thread.contactDetails.fullName %></strong>
+                                        <span class="inbox-email"><%= thread.contactDetails.email %></span>
+                                        <% if (thread.userId) { %>
+                                            <span class="inbox-badge inbox-user-status">
+                                                Customer: <%= thread.userId.status %>
+                                            </span>
+                                        <% } else { %>
+                                            <span class="inbox-badge inbox-guest-badge">Guest</span>
+                                        <% } %>
+                                    </div>
+
+                                    <div class="inbox-thread-badges">
+                                        <% if (isUnread) { %>
+                                            <span class="inbox-badge badge-unread">New</span>
+                                        <% } %>
+                                        <span class="inbox-badge priority-<%= thread.priority.toLowerCase() %>">
+                                            <%= thread.priority %>
+                                        </span>
+                                        <span class="inbox-badge status-<%= thread.status.toLowerCase() %>">
+                                            <%= thread.status.replaceAll('_', ' ') %>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="inbox-thread-subject">
+                                    <span class="inbox-reason-tag"><%= thread.subject || reasonLabels[thread.reason] %></span>
+                                    <time datetime="<%= new Date(thread.createdAt).toISOString() %>">
+                                        <%= new Date(thread.createdAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) %>
+                                    </time>
+                                </div>
+
+                                <% if (thread.messages && thread.messages.length > 0) { %>
+                                    <div class="inbox-conversation">
+                                        <% thread.messages.forEach((msg) => { %>
+                                            <div class="inbox-message-item <%= msg.senderType === 'STAFF' ? 'from-staff' : 'from-user' %>">
+                                                <div class="inbox-message-header">
+                                                    <span><%= msg.senderType === 'STAFF' ? 'Admin' : thread.contactDetails.fullName %></span>
+                                                    <time datetime="<%= new Date(msg.createdAt || thread.createdAt).toISOString() %>">
+                                                        <%= new Date(msg.createdAt || thread.createdAt).toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' }) %>
+                                                    </time>
+                                                </div>
+                                                <p class="inbox-message-body"><%= msg.body %></p>
+                                            </div>
+                                        <% }) %>
+                                    </div>
+                                <% } %>
+
+                                <!-- INLINE REPLY FORM -->
+                                <form class="inbox-reply-form" data-reply-id="<%= thread._id %>">
+                                    <textarea
+                                        name="message"
+                                        rows="2"
+                                        placeholder="Reply to <%= thread.contactDetails.email %> (sent as notification)..."
+                                        aria-label="Reply message"
+                                        maxlength="2000"
+                                        required
+                                    ></textarea>
+                                    <button type="submit" class="inbox-action-btn reply-btn">
+                                        Send Reply
+                                    </button>
+                                </form>
+
+                                <div class="inbox-thread-actions">
+                                    <% if (isUnread) { %>
+                                        <button
+                                            type="button"
+                                            class="inbox-action-btn mark-read-btn"
+                                            data-mark-read-id="<%= thread._id %>"
+                                        >
+                                            Mark Read
+                                        </button>
+                                    <% } %>
+
+                                    <% if (thread.status !== 'RESOLVED') { %>
+                                        <button
+                                            type="button"
+                                            class="inbox-action-btn resolve-btn"
+                                            data-id="<%= thread._id %>"
+                                            data-status="RESOLVED"
+                                        >
+                                            Mark Resolved
+                                        </button>
+                                    <% } %>
+
+                                    <% if (thread.status === 'OPEN') { %>
+                                        <button
+                                            type="button"
+                                            class="inbox-action-btn pending-btn"
+                                            data-id="<%= thread._id %>"
+                                            data-status="PENDING_VERIFICATION"
+                                        >
+                                            Mark Pending
+                                        </button>
+                                    <% } %>
+
+                                    <% if (thread.status !== 'OPEN') { %>
+                                        <button
+                                            type="button"
+                                            class="inbox-action-btn reopen-btn"
+                                            data-id="<%= thread._id %>"
+                                            data-status="OPEN"
+                                        >
+                                            Reopen
+                                        </button>
+                                    <% } %>
+
+                                    <% if (thread.status !== 'CLOSED') { %>
+                                        <button
+                                            type="button"
+                                            class="inbox-action-btn close-btn"
+                                            data-id="<%= thread._id %>"
+                                            data-status="CLOSED"
+                                        >
+                                            Close
+                                        </button>
+                                    <% } %>
+                                </div>
+                            </article>
+                        <% }) %>
+                    <% } else { %>
+                        <div class="inbox-empty-state">
+                            <strong>No support messages found</strong>
+                            <p>Customer support requests submitted from the Contact page will appear here.</p>
+                        </div>
+                    <% } %>
+                </div>
+
+                <!-- PAGINATION -->
+                <% if (pagination.totalPages > 1) { %>
+                    <nav class="inbox-pagination" aria-label="Inbox pagination">
+                        <% for (let p = 1; p <= pagination.totalPages; p++) { %>
+                            <% const params = new URLSearchParams({ search: filters.search, status: filters.status, reason: filters.reason, page: p }).toString(); %>
+                            <a
+                                href="/admin/inbox?<%= params %>"
+                                class="inbox-page-link <%= p === pagination.currentPage ? 'active' : '' %>"
+                            >
+                                <%= p %>
+                            </a>
+                        <% } %>
+                    </nav>
+                <% } %>
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="/js/admin/admin-inbox.js"></script>
+</body>
+
+</html>

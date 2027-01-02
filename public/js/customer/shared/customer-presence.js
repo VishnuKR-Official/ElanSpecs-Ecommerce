@@ -18,10 +18,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Your account has been blocked by the administrator. You can contact customer support if you believe this action was taken by mistake."
         },
 
-        ACCOUNT_DELETED: {
-            title: "Account Deleted by Administrator",
+        ACCOUNT_DEACTIVATED: {
+            title: "Account Deactivated",
             message:
-                "Your account has been deleted by the administrator. If you need clarification or assistance, please contact customer support."
+                "Your account has been deactivated. If you need assistance reactivating it, please contact customer support."
         },
 
         TOKEN_EXPIRED: {
@@ -74,7 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (modalSupportLink) {
             modalSupportLink.hidden = ![
                 "ACCOUNT_BLOCKED",
-                "ACCOUNT_DELETED"
+                "ACCOUNT_DEACTIVATED"
             ].includes(code);
         }
 

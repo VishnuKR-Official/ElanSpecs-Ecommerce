@@ -1,0 +1,178 @@
+const USER_STATUS = Object.freeze({
+    ACTIVE: 'ACTIVE',
+    BLOCKED: 'BLOCKED',
+    PENDING_VERIFICATION: 'PENDING_VERIFICATION',
+    DEACTIVATED: 'DEACTIVATED'
+});
+
+const USER_STATUS_VALUES = Object.freeze(Object.values(USER_STATUS));
+
+const ADMIN_MANAGEABLE_STATUSES = Object.freeze([
+    USER_STATUS.ACTIVE,
+    USER_STATUS.BLOCKED
+]);
+
+const ERROR_CODES = Object.freeze({
+    AUTH_REQUIRED: 'AUTH_REQUIRED',
+    TOKEN_EXPIRED: 'TOKEN_EXPIRED',
+    INVALID_TOKEN: 'INVALID_TOKEN',
+    SESSION_INVALIDATED: 'SESSION_INVALIDATED',
+    ACCOUNT_UNAVAILABLE: 'ACCOUNT_UNAVAILABLE',
+    ACCOUNT_BLOCKED: 'ACCOUNT_BLOCKED',
+    ACCOUNT_NOT_ACTIVE: 'ACCOUNT_NOT_ACTIVE',
+    ACCOUNT_DEACTIVATED: 'ACCOUNT_DEACTIVATED',
+    PASSWORD_NOT_CONFIGURED: 'PASSWORD_NOT_CONFIGURED'
+});
+
+const OTP_CONFIG = Object.freeze({
+    MIN_VALUE: 100000,
+    MAX_VALUE: 1000000,
+    EXPIRY_MINUTES: 10,
+    RESEND_COOLDOWN_SECONDS: 60,
+    MAX_RESEND_COUNT: 5,
+    MAX_FAILED_ATTEMPTS: 5,
+    LOCK_DURATION_MINUTES: 15,
+    RESET_TOKEN_EXPIRY_MINUTES: 10,
+    ACCOUNT_SETUP_EXPIRY_MINUTES: 30,
+    ADMIN_SETUP_EXPIRY_HOURS: 24
+});
+
+const TOKEN_CONFIG = Object.freeze({
+    CUSTOMER_EXPIRES_IN: '1d',
+    RESET_TOKEN_BYTES: 32
+});
+
+const COOKIE_NAMES = Object.freeze({
+    CUSTOMER_TOKEN: 'customerToken'
+});
+
+const PAGINATION = Object.freeze({
+    DEFAULT_PAGE: 1,
+    DEFAULT_LIMIT: 10,
+    MAX_LIMIT: 50
+});
+
+const CUSTOMER_OVERVIEW_DAYS = 30;
+
+const REGEX = Object.freeze({
+    OBJECT_ID: /^[0-9a-fA-F]{24}$/,
+    HEX_TOKEN_64: /^[a-f0-9]{64}$/i
+});
+
+const ADDRESS_TYPES = Object.freeze({
+    HOME: 'HOME',
+    WORK: 'WORK',
+    OTHER: 'OTHER'
+});
+
+const ADDRESS_TYPE_MAP = Object.freeze({
+    home: ADDRESS_TYPES.HOME,
+    office: ADDRESS_TYPES.WORK,
+    secondary: ADDRESS_TYPES.OTHER
+});
+
+const ADDRESS_TYPE_REVERSE_MAP = Object.freeze({
+    [ADDRESS_TYPES.HOME]: 'home',
+    [ADDRESS_TYPES.WORK]: 'office',
+    [ADDRESS_TYPES.OTHER]: 'secondary'
+});
+
+const REQUIRED_ADDRESS_FIELDS = Object.freeze([
+    'fullName',
+    'phone',
+    'addressLine1',
+    'city',
+    'state',
+    'postalCode'
+]);
+
+const ALLOWED_PROFILE_FIELDS = Object.freeze([
+    'firstName',
+    'lastName',
+    'phone',
+    'defaultFrameFit',
+    'defaultCaliber'
+]);
+
+const PROFILE_SELECT_FIELDS =
+    '_id firstName lastName email phone profileImage patronTier defaultFrameFit defaultCaliber addresses referralCode googleId passwordHash createdAt';
+
+const INBOX_REASONS = Object.freeze({
+    ACCOUNT_BLOCKED: 'ACCOUNT_BLOCKED',
+    ACCOUNT_DEACTIVATED: 'ACCOUNT_DEACTIVATED',
+    ORDER_STATUS: 'ORDER_STATUS',
+    RETURN_EXCHANGE: 'RETURN_EXCHANGE',
+    BESPOKE_ALLOCATION: 'BESPOKE_ALLOCATION',
+    BESPOKE_CONSULTATION: 'BESPOKE_CONSULTATION',
+    AUTHENTICITY_VERIFICATION: 'AUTHENTICITY_VERIFICATION',
+    GENERAL_INQUIRY: 'GENERAL_INQUIRY',
+    OTHER: 'OTHER'
+});
+
+const INBOX_REASON_VALUES = Object.freeze(Object.values(INBOX_REASONS));
+
+const INBOX_REASON_LABELS = Object.freeze({
+    [INBOX_REASONS.ACCOUNT_BLOCKED]: 'Account Blocked',
+    [INBOX_REASONS.ACCOUNT_DEACTIVATED]: 'Account Deactivated',
+    [INBOX_REASONS.ORDER_STATUS]: 'Order Status',
+    [INBOX_REASONS.RETURN_EXCHANGE]: 'Return / Exchange',
+    [INBOX_REASONS.BESPOKE_ALLOCATION]: 'Bespoke Allocation',
+    [INBOX_REASONS.BESPOKE_CONSULTATION]: 'Bespoke Consultation',
+    [INBOX_REASONS.AUTHENTICITY_VERIFICATION]: 'Authenticity Verification',
+    [INBOX_REASONS.GENERAL_INQUIRY]: 'General Inquiry',
+    [INBOX_REASONS.OTHER]: 'Other Account Issue'
+});
+
+const INBOX_STATUS = Object.freeze({
+    OPEN: 'OPEN',
+    PENDING_VERIFICATION: 'PENDING_VERIFICATION',
+    RESOLVED: 'RESOLVED',
+    CLOSED: 'CLOSED'
+});
+
+const INBOX_STATUS_VALUES = Object.freeze(Object.values(INBOX_STATUS));
+
+const INBOX_PRIORITIES = Object.freeze({
+    NORMAL: 'NORMAL',
+    HIGH: 'HIGH',
+    URGENT: 'URGENT'
+});
+
+const INBOX_SENDER_TYPES = Object.freeze({
+    USER: 'USER',
+    STAFF: 'STAFF'
+});
+
+const MS = Object.freeze({
+    SECOND: 1000,
+    MINUTE: 60 * 1000,
+    HOUR: 60 * 60 * 1000,
+    DAY: 24 * 60 * 60 * 1000
+});
+
+module.exports = {
+    USER_STATUS,
+    USER_STATUS_VALUES,
+    ADMIN_MANAGEABLE_STATUSES,
+    ERROR_CODES,
+    OTP_CONFIG,
+    TOKEN_CONFIG,
+    COOKIE_NAMES,
+    PAGINATION,
+    CUSTOMER_OVERVIEW_DAYS,
+    REGEX,
+    ADDRESS_TYPES,
+    ADDRESS_TYPE_MAP,
+    ADDRESS_TYPE_REVERSE_MAP,
+    REQUIRED_ADDRESS_FIELDS,
+    ALLOWED_PROFILE_FIELDS,
+    PROFILE_SELECT_FIELDS,
+    INBOX_REASONS,
+    INBOX_REASON_VALUES,
+    INBOX_REASON_LABELS,
+    INBOX_STATUS,
+    INBOX_STATUS_VALUES,
+    INBOX_PRIORITIES,
+    INBOX_SENDER_TYPES,
+    MS
+};

@@ -89,12 +89,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const linkGoogleAccountButton = document.getElementById("linkGoogleAccountButton");
     const googleConnectionMessage = document.getElementById("googleConnectionMessage");
     // Delete account confirmation modal elements
-    const deleteAccountButton = document.getElementById("deleteAccountButton");
-    const deleteAccountModal = document.getElementById("deleteAccountModal");
-    const closeDeleteAccountModal = document.getElementById("closeDeleteAccountModal");
-    const cancelDeleteAccount = document.getElementById("cancelDeleteAccount");
-    const confirmDeleteAccount = document.getElementById("confirmDeleteAccount");
-    const deleteAccountMessage = document.getElementById("deleteAccountMessage");
+    const deactivateAccountButton = document.getElementById("deactivateAccountButton");
+    const deactivateAccountModal = document.getElementById("deactivateAccountModal");
+    const closeDeactivateAccountModal = document.getElementById("closeDeactivateAccountModal");
+    const cancelDeactivateAccount = document.getElementById("cancelDeactivateAccount");
+    const confirmDeactivateAccount = document.getElementById("confirmDeactivateAccount");
+    const deactivateAccountMessage = document.getElementById("deactivateAccountMessage");
     // Delete saved address modal elements
     const deleteAddressModal = document.getElementById("deleteAddressModal");
     const closeDeleteAddressModal = document.getElementById("closeDeleteAddressModal");
@@ -408,39 +408,39 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
-    // Open delete-account confirmation modal
-    deleteAccountButton.addEventListener("click", () => {
-        deleteAccountMessage.textContent = "";
-        confirmDeleteAccount.disabled = false;
-        confirmDeleteAccount.textContent = "YES, DELETE MY ACCOUNT";
-        deleteAccountModal.hidden = false;
-        confirmDeleteAccount.focus();
+    // Open deactivate-account confirmation modal
+    deactivateAccountButton.addEventListener("click", () => {
+        deactivateAccountMessage.textContent = "";
+        confirmDeactivateAccount.disabled = false;
+        confirmDeactivateAccount.textContent = "YES, DEACTIVATE MY ACCOUNT";
+        deactivateAccountModal.hidden = false;
+        confirmDeactivateAccount.focus();
     });
 
     // Close modal helper
-    const closeDeleteAccountConfirmation = () => {
-        if (confirmDeleteAccount.disabled) return;
+    const closeDeactivateAccountConfirmation = () => {
+        if (confirmDeactivateAccount.disabled) return;
 
-        deleteAccountModal.hidden = true;
-        deleteAccountMessage.textContent = "";
-        deleteAccountButton.focus();
+        deactivateAccountModal.hidden = true;
+        deactivateAccountMessage.textContent = "";
+        deactivateAccountButton.focus();
     };
 
     // Close modal using close and cancel buttons
-    closeDeleteAccountModal.addEventListener(
+    closeDeactivateAccountModal.addEventListener(
         "click",
-        closeDeleteAccountConfirmation
+        closeDeactivateAccountConfirmation
     );
 
-    cancelDeleteAccount.addEventListener(
+    cancelDeactivateAccount.addEventListener(
         "click",
-        closeDeleteAccountConfirmation
+        closeDeactivateAccountConfirmation
     );
 
     // Close modal when clicking the background
-    deleteAccountModal.addEventListener("click", (event) => {
-        if (event.target === deleteAccountModal) {
-            closeDeleteAccountConfirmation();
+    deactivateAccountModal.addEventListener("click", (event) => {
+        if (event.target === deactivateAccountModal) {
+            closeDeactivateAccountConfirmation();
         }
     });
 
@@ -448,21 +448,21 @@ document.addEventListener("DOMContentLoaded", () => {
     document.addEventListener("keydown", (event) => {
         if (
             event.key === "Escape" &&
-            !deleteAccountModal.hidden
+            !deactivateAccountModal.hidden
         ) {
-            closeDeleteAccountConfirmation();
+            closeDeactivateAccountConfirmation();
         }
     });
 
-    // Permanently delete the account after confirmation
-    confirmDeleteAccount.addEventListener("click", async () => {
-        confirmDeleteAccount.disabled = true;
-        confirmDeleteAccount.textContent = "DELETING...";
-        deleteAccountMessage.textContent = "";
+    // Deactivate the account after confirmation
+    confirmDeactivateAccount.addEventListener("click", async () => {
+        confirmDeactivateAccount.disabled = true;
+        confirmDeactivateAccount.textContent = "DEACTIVATING...";
+        deactivateAccountMessage.textContent = "";
 
         try {
-            await apiRequest(`${API_URL}/account`, {
-                method: "DELETE"
+            await apiRequest(`${API_URL}/account/deactivate`, {
+                method: "PATCH"
             });
 
             localStorage.removeItem("elanCustomerToken");
@@ -470,11 +470,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             window.location.href = "/login";
         } catch (error) {
-            deleteAccountMessage.textContent =
-                error.message || "Unable to delete your account. Please try again.";
+            deactivateAccountMessage.textContent =
+                error.message || "Unable to deactivate your account. Please try again.";
 
-            confirmDeleteAccount.disabled = false;
-            confirmDeleteAccount.textContent = "YES, DELETE MY ACCOUNT";
+            confirmDeactivateAccount.disabled = false;
+            confirmDeactivateAccount.textContent = "YES, DEACTIVATE MY ACCOUNT";
         }
     });
 

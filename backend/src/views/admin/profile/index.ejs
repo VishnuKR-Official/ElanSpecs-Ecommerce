@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ÉLAN SPECS | Admin Profile</title>
+
+    <link rel="stylesheet" href="/css/admin/admin-dashboard.css">
+    <link rel="stylesheet" href="/css/admin/admin-profile.css">
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+
+            <div class="sidebar-brand">
+                <a href="/admin/dashboard">ÉLAN</a>
+                <span>S P E C S</span>
+                <small>CENTRAL · OPS · CONSOLE</small>
+            </div>
+
+            <nav class="sidebar-navigation">
+
+                <p class="nav-heading">MAIN MENU</p>
+
+                <a href="/admin/dashboard" class="nav-link">
+                    <span>⌂</span> Dashboard
+                </a>
+
+                <a href="/admin/orders" class="nav-link">
+                    <span>♙</span> Order Management
+                </a>
+
+                <a href="/admin/customers" class="nav-link">
+                    <span>♧</span> Customers
+                </a>
+
+                <a href="/admin/coupons" class="nav-link">
+                    <span>♧</span> Coupons & Offers
+                </a>
+
+                <a href="/admin/categories" class="nav-link">
+                    <span>☷</span> Categories
+                </a>
+
+                <a href="/admin/sales" class="nav-link">
+                    <span>▥</span> Sales Report
+                </a>
+
+                <p class="nav-heading">PRODUCT</p>
+
+                <a href="/admin/products/new" class="nav-link">
+                    <span>⊕</span> Add Products
+                </a>
+
+                <a href="/admin/products" class="nav-link">
+                    <span>☰</span> Product List
+                </a>
+
+                <p class="nav-heading">ADMIN</p>
+
+                <a href="/admin/profile" class="nav-link active">
+                    <span>⚝</span> Admin Profile
+                </a>
+
+                <a href="/admin/inbox" class="nav-link">
+                    <span>✉</span> Inbox
+                    <% if (typeof unreadInboxCount !== 'undefined' && unreadInboxCount > 0) { %>
+                        <span class="nav-badge"><%= unreadInboxCount %></span>
+                    <% } %>
+                </a>
+
+                <form action="/admin/auth/logout" method="POST" class="sidebar-nav-logout-form">
+                    <button type="submit" class="nav-link sidebar-nav-logout">
+                        <span>↪</span> Sign Out
+                    </button>
+                </form>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <a href="/admin/profile" class="admin-identity">
+
+                    <div class="admin-avatar">
+                        <% if (admin.profileImage) { %>
+                            <img src="<%= admin.profileImage %>" alt="Admin profile">
+                            <% } else { %>
+                                <span>
+                                    <%= admin.name.charAt(0).toUpperCase() %>
+                                </span>
+                                <% } %>
+                    </div>
+
+                    <div class="admin-identity-details">
+                        <strong>
+                            <%= admin.name %>
+                        </strong>
+                        <small>
+                            <%= admin.role %>
+                        </small>
+                        <small>
+                            <%= admin.email %>
+                        </small>
+                    </div>
+
+                </a>
+
+                <a href="/" class="boutique-link">
+                    Visit Online Boutique ↗
+                </a>
+
+            </div>
+
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="admin-main">
+
+            <header class="dashboard-header">
+                <div>
+                    <h1>Admin Profile</h1>
+                    <p>Manage your personal information and account security.</p>
+                </div>
+            </header>
+
+            <section class="profile-content">
+
+
+                <div class="profile-content">
+
+                    <!-- ADMIN PROFILE PHOTO -->
+                    <div class="profile-card profile-photo-card">
+
+                        <div class="profile-card-header">
+                            <h3>Profile Photo</h3>
+                            <p>Upload or change your admin account picture.</p>
+                        </div>
+
+                        <div class="profile-photo-layout">
+
+                            <div class="profile-photo-preview" id="profilePhotoPreview">
+                                <% if (admin.profileImage) { %>
+                                    <img src="<%= admin.profileImage %>" alt="Admin profile photo">
+                                    <% } else { %>
+                                        <span>
+                                            <%= admin.name.charAt(0).toUpperCase() %>
+                                        </span>
+                                        <% } %>
+                            </div>
+
+                            <div class="profile-photo-controls">
+
+                                <input type="file" id="adminProfileImage" accept="image/jpeg,image/png,image/webp"
+                                    hidden>
+
+                                <button type="button" id="chooseProfilePhoto" class="profile-save-button">
+                                    Choose Photo
+                                </button>
+
+                                <button type="button" id="uploadProfilePhoto" class="profile-save-button" disabled>
+                                    Upload Photo
+                                </button>
+
+                                <small>JPEG, PNG or WebP. Maximum size: 5 MB.</small>
+
+                                <span id="photoMessage" aria-live="polite"></span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <section class="profile-intro">
+                        <h2>Personal Information</h2>
+                        <div class="profile-card">
+
+                            <div class="profile-card-header">
+                                <h3>Basic Details</h3>
+                                <p>Your personal information associated with this admin account.</p>
+                            </div>
+
+                            <form id="adminProfileForm">
+
+                                <div class="profile-form-grid">
+
+                                    <div class="profile-field">
+                                        <label for="adminName">Full Name</label>
+                                        <input type="text" id="adminName" name="name" value="<%= admin.name %>" required
+                                            maxlength="100">
+                                    </div>
+
+                                    <div class="profile-field">
+                                        <label for="adminEmail">Email Address</label>
+                                        <input type="email" id="adminEmail" value="<%= admin.email %>" readonly>
+                                        <small>Email address cannot be changed here.</small>
+                                    </div>
+
+                                    <div class="profile-field">
+                                        <label for="adminPhone">Phone Number</label>
+                                        <input type="tel" id="adminPhone" name="phone" value="<%= admin.phone || '' %>"
+                                            maxlength="20">
+                                    </div>
+
+                                </div>
+
+                                <div class="profile-form-actions">
+                                    <button type="submit" class="profile-save-button">
+                                        Save Changes
+                                    </button>
+                                    <span id="profileMessage" aria-live="polite"></span>
+                                </div>
+
+                            </form>
+
+                        </div>
+                    </section>
+                    <!-- SECURITY SETTINGS -->
+                    <div class="profile-card security-card">
+
+                        <div class="profile-card-header">
+                            <h3>Security Question</h3>
+                            <p>Manage the security question used for account recovery.</p>
+                        </div>
+
+                        <form id="adminSecurityForm">
+
+                            <div class="profile-form-grid">
+
+                                <div class="profile-field">
+                                    <label for="securityQuestion">Create Your Security Question</label>
+                                    <input type="text" id="securityQuestion" name="securityQuestion"
+                                        value="<%= admin.securityQuestion || '' %>"
+                                        placeholder="Type your own security question" maxlength="200" required>
+                                    <small>You can create your own security question.</small>
+                                </div>
+
+                                <div class="profile-field">
+                                    <label for="securityAnswer">New Security Answer</label>
+
+                                    <div class="password-input-wrapper">
+                                        <input type="password" id="securityAnswer" name="securityAnswer"
+                                            placeholder="Enter your security answer" required>
+
+                                        <button type="button" class="password-toggle" data-target="securityAnswer"
+                                            aria-label="Show security answer">
+                                            <span class="eye-icon">👁</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="profile-field">
+                                    <label for="securityCurrentPassword">Current Password</label>
+
+                                    <div class="password-input-wrapper">
+                                        <input type="password" id="securityCurrentPassword" name="currentPassword"
+                                            placeholder="Confirm your current password" required>
+
+                                        <button type="button" class="password-toggle"
+                                            data-target="securityCurrentPassword" aria-label="Show current password">
+                                            <span class="eye-icon">👁</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="profile-form-actions">
+                                <button type="submit" class="profile-save-button">
+                                    Update Security Question
+                                </button>
+
+                                <span id="securityMessage" aria-live="polite"></span>
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script>
+        const adminProfileForm = document.getElementById('adminProfileForm');
+        const profileMessage = document.getElementById('profileMessage');
+
+        adminProfileForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            profileMessage.textContent = 'Saving...';
+            profileMessage.style.color = '#777';
+
+            const formData = new FormData(adminProfileForm);
+
+            const profileData = {
+                name: formData.get('name').trim(),
+                phone: formData.get('phone').trim()
+            };
+
+            try {
+                const response = await fetch('/admin/profile/update', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(profileData)
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.message || 'Unable to update profile.');
+                }
+
+                profileMessage.textContent = result.message;
+                profileMessage.style.color = 'green';
+
+            } catch (error) {
+                profileMessage.textContent = error.message;
+                profileMessage.style.color = '#c0392b';
+            }
+        });
+
+
+
+        const adminSecurityForm = document.getElementById('adminSecurityForm');
+        const securityMessage = document.getElementById('securityMessage');
+
+        adminSecurityForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            securityMessage.textContent = 'Updating...';
+            securityMessage.style.color = '#777';
+
+            const formData = new FormData(adminSecurityForm);
+
+            const securityData = {
+                securityQuestion: formData.get('securityQuestion'),
+                securityAnswer: formData.get('securityAnswer').trim(),
+                currentPassword: formData.get('currentPassword')
+            };
+
+            try {
+                const response = await fetch('/admin/profile/security', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(securityData)
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.message || 'Unable to update security question.');
+                }
+
+                securityMessage.textContent = result.message;
+                securityMessage.style.color = 'green';
+
+                adminSecurityForm.reset();
+
+            } catch (error) {
+                securityMessage.textContent = error.message;
+                securityMessage.style.color = '#c0392b';
+            }
+        });
+
+        // ADMIN PROFILE PHOTO UPLOAD
+
+        const imageInput = document.getElementById('adminProfileImage');
+        const choosePhotoButton = document.getElementById('chooseProfilePhoto');
+        const uploadPhotoButton = document.getElementById('uploadProfilePhoto');
+        const photoPreview = document.getElementById('profilePhotoPreview');
+        const photoMessage = document.getElementById('photoMessage');
+
+        let selectedProfileImage = null;
+        let currentPreviewUrl = null;
+
+        choosePhotoButton.addEventListener('click', () => {
+            imageInput.click();
+        });
+
+        imageInput.addEventListener('change', () => {
+            const file = imageInput.files[0];
+
+            if (!file) return;
+
+            const allowedTypes = [
+                'image/jpeg',
+                'image/png',
+                'image/webp'
+            ];
+            const allowedExtensionPattern = /\.(jpe?g|png|webp)$/i;
+            const maximumSize = 5 * 1024 * 1024;
+
+            const resetInvalidSelection = (message) => {
+                selectedProfileImage = null;
+                imageInput.value = '';
+                uploadPhotoButton.disabled = true;
+                if (currentPreviewUrl) {
+                    URL.revokeObjectURL(currentPreviewUrl);
+                    currentPreviewUrl = null;
+                }
+                photoMessage.textContent = message;
+                photoMessage.style.color = '#c0392b';
+            };
+
+            if (
+                !allowedTypes.includes(file.type) &&
+                !(file.type === '' && allowedExtensionPattern.test(file.name))
+            ) {
+                resetInvalidSelection('Please select a JPEG, PNG or WebP image.');
+                return;
+            }
+
+            if (file.size === 0) {
+                resetInvalidSelection('The selected image file is empty.');
+                return;
+            }
+
+            if (file.size > maximumSize) {
+                resetInvalidSelection('Image size must not exceed 5 MB.');
+                return;
+            }
+
+            selectedProfileImage = file;
+
+            if (currentPreviewUrl) {
+                URL.revokeObjectURL(currentPreviewUrl);
+            }
+            currentPreviewUrl = URL.createObjectURL(file);
+
+            photoPreview.innerHTML = '';
+
+            const previewImage = document.createElement('img');
+            previewImage.src = currentPreviewUrl;
+            previewImage.alt = 'Selected profile photo';
+
+            photoPreview.appendChild(previewImage);
+
+            uploadPhotoButton.disabled = false;
+
+            photoMessage.textContent = 'Image selected. Ready to upload.';
+            photoMessage.style.color = '#777';
+        });
+
+        uploadPhotoButton.addEventListener('click', async () => {
+            if (!selectedProfileImage) return;
+
+            const formData = new FormData();
+            formData.append('profileImage', selectedProfileImage);
+
+            uploadPhotoButton.disabled = true;
+            photoMessage.textContent = 'Uploading photo...';
+            photoMessage.style.color = '#777';
+
+            try {
+                const response = await fetch('/admin/profile/image', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.message || 'Unable to upload profile photo.');
+                }
+
+                const uploadedImage = document.createElement('img');
+                uploadedImage.src = result.profileImage;
+                uploadedImage.alt = 'Admin profile photo';
+
+                photoPreview.innerHTML = '';
+                photoPreview.appendChild(uploadedImage);
+
+                document.querySelectorAll('.admin-avatar').forEach((avatar) => {
+                    avatar.innerHTML = '';
+
+                    const avatarImage = document.createElement('img');
+                    avatarImage.src = result.profileImage;
+                    avatarImage.alt = 'Admin profile';
+
+                    avatar.appendChild(avatarImage);
+                });
+
+                selectedProfileImage = null;
+                imageInput.value = '';
+
+                photoMessage.textContent = result.message;
+                photoMessage.style.color = 'green';
+
+            } catch (error) {
+                photoMessage.textContent = error.message;
+                photoMessage.style.color = '#c0392b';
+                uploadPhotoButton.disabled = false;
+            }
+        });
+
+        // SHOW / HIDE PASSWORD AND SECURITY ANSWER
+
+document.querySelectorAll('.password-toggle').forEach((button) => {
+
+    button.addEventListener('click', () => {
+
+        const targetId = button.dataset.target;
+        const input = document.getElementById(targetId);
+        const icon = button.querySelector('.eye-icon');
+
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.textContent = '🙈';
+            button.setAttribute('aria-label', 'Hide ' + targetId);
+        } else {
+            input.type = 'password';
+            icon.textContent = '👁';
+            button.setAttribute('aria-label', 'Show ' + targetId);
+        }
+
+    });
+
+});
+
+    </script>
+
+</body>
+
+</html>

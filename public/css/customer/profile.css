@@ -966,7 +966,7 @@
     line-height: 1.8;
 }
 
-#deleteAccountButton {
+#deactivateAccountButton {
     min-height: 43px;
     padding: 0 22px;
     border: 1px solid #9a6258;
@@ -980,7 +980,7 @@
     transition: all 0.2s ease;
 }
 
-#deleteAccountButton:hover {
+#deactivateAccountButton:hover {
     background: #9a6258;
     color: #fff;
 }
@@ -998,7 +998,7 @@
 
     #section-settings .settings-panel form button,
     #addAddressButton,
-    #deleteAccountButton {
+    #deactivateAccountButton {
         width: 100%;
     }
 }
@@ -1290,14 +1290,14 @@
 }
 
 /* =========================================
-   DELETE ACCOUNT CONFIRMATION MODAL
+   DEACTIVATE ACCOUNT CONFIRMATION MODAL
 ========================================= */
 
-#deleteAccountModal[hidden] {
+#deactivateAccountModal[hidden] {
     display: none;
 }
 
-#deleteAccountModal {
+#deactivateAccountModal {
     position: fixed;
     inset: 0;
     z-index: 10000;
@@ -1308,17 +1308,18 @@
     background: rgba(30, 25, 20, 0.58);
 }
 
-#deleteAccountModal .profile-modal {
+#deactivateAccountModal .profile-modal {
     position: relative;
     width: 100%;
     max-width: 480px;
     padding: 42px;
     background: #fff;
     border: 1px solid #e5ded1;
-    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.18);
+    border-radius: 8px;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.22);
 }
 
-#deleteAccountModal .profile-modal-close {
+#deactivateAccountModal .profile-modal-close {
     position: absolute;
     top: 15px;
     right: 18px;
@@ -1329,74 +1330,78 @@
     cursor: pointer;
 }
 
-#deleteAccountModal .profile-eyebrow {
+#deactivateAccountModal .profile-eyebrow {
     margin-bottom: 12px;
     color: #9b604f;
     font-size: 11px;
+    font-weight: 600;
     letter-spacing: 1.8px;
 }
 
-#deleteAccountModal h2 {
+#deactivateAccountModal h2 {
     margin: 0 0 18px;
     color: #302820;
     font-size: 25px;
     font-weight: 500;
 }
 
-#deleteAccountModal .profile-modal p {
-    color: #77716a;
+#deactivateAccountModal .profile-modal p {
+    color: #5e5750;
     font-size: 13px;
     line-height: 1.8;
+    margin-bottom: 12px;
 }
 
-#deleteAccountModal #deleteAccountMessage {
+#deactivateAccountModal #deactivateAccountMessage {
     min-height: 18px;
     color: #a13e32;
     font-size: 12px;
 }
 
-#deleteAccountModal .profile-modal-actions {
+#deactivateAccountModal .profile-modal-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
     margin-top: 24px;
 }
 
-#deleteAccountModal .profile-modal-actions button {
+#deactivateAccountModal .profile-modal-actions button {
     min-height: 44px;
     padding: 12px 18px;
+    border-radius: 4px;
     cursor: pointer;
     font-size: 11px;
+    font-weight: 600;
     letter-spacing: 1px;
 }
 
-#deleteAccountModal #cancelDeleteAccount {
+#deactivateAccountModal #cancelDeactivateAccount {
     border: 1px solid #d8d0c5;
     background: #fff;
     color: #493f35;
 }
 
-#deleteAccountModal #confirmDeleteAccount {
+#deactivateAccountModal #confirmDeactivateAccount {
     border: 1px solid #9b604f;
     background: #9b604f;
     color: #fff;
 }
 
-#deleteAccountModal #confirmDeleteAccount:disabled {
+#deactivateAccountModal #confirmDeactivateAccount:disabled {
     opacity: 0.6;
     cursor: not-allowed;
 }
 
 @media (max-width: 520px) {
-    #deleteAccountModal .profile-modal {
+    #deactivateAccountModal .profile-modal {
         padding: 32px 24px;
     }
 
-    #deleteAccountModal .profile-modal-actions {
+    #deactivateAccountModal .profile-modal-actions {
         flex-direction: column;
     }
 
-    #deleteAccountModal .profile-modal-actions button {
+    #deactivateAccountModal .profile-modal-actions button {
         width: 100%;
     }
 }
